@@ -1,0 +1,16 @@
+{
+  "mode": "OFFLINE_SIMULATION",
+  "real_spend_usd": 0,
+  "totals_nano_usd": {
+    "reserved": 0,
+    "cost": 2160000,
+    "reward": 550000,
+    "available": 8997290000
+  },
+  "accrued_nano_usd": {
+    "ember-0": 200000,
+    "ember-1": 200000,
+    "ember-2": 150000
+  },
+  "receipt_chain_valid": true
+}
