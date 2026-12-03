@@ -131,8 +131,39 @@ section+section{border-top:1px solid rgba(35,44,64,.55)}
 .worker.cy::before{background:linear-gradient(90deg,var(--cyan),transparent 70%)}
 @media(hover:hover){.worker:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:0 30px 44px rgba(0,0,0,.6),0 0 0 1px rgba(34,216,242,.25),inset 0 1px 0 rgba(255,255,255,.09)}}
 .worker .num{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:var(--muted)}
-.worker .glyph{display:grid;place-items:center;width:52px;height:52px;margin:13px 0 12px;background:#05070c;border:1px solid var(--line2);clip-path:var(--chamfer-sm);font-size:1.3rem;color:var(--cyan-hot);text-shadow:0 0 12px rgba(34,216,242,.8);box-shadow:inset 0 0 16px rgba(34,216,242,.12)}
-.worker.rd .glyph{color:#ff8d84;text-shadow:0 0 12px rgba(255,42,30,.85);box-shadow:inset 0 0 16px rgba(255,42,30,.14)}
+/* worker avatars: shaded 3D-style busts, one figure per worker, no flat icons */
+.avatar{position:relative;width:66px;height:78px;margin:14px 0 12px;flex:none}
+.avatar .a-hair{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:22px;border-radius:50% 50% 42% 42%/72% 72% 30% 30%;background:linear-gradient(180deg,#2b3648,#101623);box-shadow:inset 3px 4px 7px rgba(150,190,235,.28),inset -4px -3px 7px rgba(0,0,0,.6);z-index:2}
+.avatar .a-head{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:33px;height:38px;border-radius:46% 46% 50% 50%/54% 54% 46% 46%;background:linear-gradient(155deg,#4a5a78,#232f47 62%,#141b2b);border:1px solid rgba(120,150,195,.35);box-shadow:inset -7px -7px 12px rgba(0,0,0,.55),inset 5px 6px 10px rgba(150,190,235,.22),0 8px 14px rgba(0,0,0,.5);z-index:1}
+.avatar .a-visor{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:25px;height:8px;border-radius:5px;background:linear-gradient(180deg,var(--cyan-hot),#1499b8);box-shadow:0 0 11px rgba(34,216,242,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.avatar .a-neck{position:absolute;left:50%;top:42px;transform:translateX(-50%);width:12px;height:8px;background:#141b2b;border-radius:0 0 4px 4px}
+.avatar .a-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:60px;height:32px;clip-path:polygon(28% 0,72% 0,100% 38%,100% 100%,0 100%,0 38%);background:linear-gradient(180deg,#2c3a56,#131b2d 75%);box-shadow:inset 0 0 16px rgba(0,0,0,.5)}
+.avatar .a-body::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:12px;background:linear-gradient(180deg,#0a0f18,#1c2942);clip-path:polygon(0 0,100% 0,50% 100%)}
+.avatar .a-core{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--cyan-hot);box-shadow:0 0 10px rgba(34,216,242,.95)}
+.avatar .a-ant{position:absolute;left:calc(50% + 13px);top:-7px;width:2px;height:15px;background:#5a6c8c;border-radius:2px}
+.avatar .a-ant::after{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--cyan-hot);box-shadow:0 0 8px rgba(34,216,242,.9)}
+.avatar .a-set{position:absolute;top:9px;width:6px;height:16px;border:2px solid #5a6c8c;border-radius:4px;z-index:3}
+.avatar .a-set.l{left:2px;border-right:0}.avatar .a-set.r{right:2px;border-left:0}
+.avatar.amber .a-visor{background:linear-gradient(180deg,#ffd27a,#e8930c);box-shadow:0 0 11px rgba(255,176,46,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.avatar.amber .a-core{background:var(--amber);box-shadow:0 0 10px rgba(255,176,46,.95)}
+.avatar.amber .a-ant::after{background:var(--amber);box-shadow:0 0 8px rgba(255,176,46,.9)}
+.worker.rd .avatar .a-visor{background:linear-gradient(180deg,#ff9a8d,#d81f10);box-shadow:0 0 11px rgba(255,42,30,.95),inset 0 1px 0 rgba(255,255,255,.55)}
+.worker.rd .avatar .a-core{background:var(--red-hot);box-shadow:0 0 10px rgba(255,42,30,.95)}
+.worker.rd .avatar .a-body{background:linear-gradient(180deg,#4a2320,#1d0f0d 75%)}
+/* NEURO commander bust: warm skin, black hair, red command jacket */
+.avatar.neuro{width:76px;height:90px;margin:6px 0}
+.avatar.neuro .a-hair{width:46px;height:30px;top:-2px;background:radial-gradient(120% 130% at 32% 22%,#3a3f4d,#0a0a0e 68%);box-shadow:inset 4px 5px 9px rgba(190,200,220,.25),inset -5px -4px 9px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.5)}
+.avatar.neuro .a-head{width:36px;height:42px;top:11px;background:linear-gradient(155deg,#a06a44,#6f4526 58%,#4c2c15);border-color:rgba(255,190,140,.35);box-shadow:inset -7px -7px 12px rgba(0,0,0,.45),inset 5px 6px 10px rgba(255,205,160,.30),0 8px 14px rgba(0,0,0,.5)}
+.avatar.neuro .a-visor{top:19px;width:27px;height:7px;background:linear-gradient(180deg,#ffe9a8,#ffb02e);box-shadow:0 0 11px rgba(255,176,46,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.avatar.neuro .a-neck{top:49px;background:#5b3a20}
+.avatar.neuro .a-body{width:70px;height:36px;background:linear-gradient(180deg,#a1170d,#4d0a05 78%)}
+.avatar.neuro .a-core{bottom:10px;background:#ffd27a;box-shadow:0 0 12px rgba(255,176,46,1)}
+.commander{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,42,30,.13),rgba(11,15,24,.92) 55%);border:1px solid var(--red-deep);clip-path:var(--chamfer);padding:16px 20px;margin-bottom:14px;box-shadow:0 18px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.commander .c-txt{min-width:220px;flex:1}
+.commander .c-txt h3{font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em}
+.commander .c-txt h3 span{color:var(--red-hot)}
+.commander .c-txt p{margin:5px 0 0;color:var(--muted);font-size:.92rem;max-width:62ch}
+.commander .c-tag{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb3ab;border:1px solid var(--red-deep);background:rgba(255,42,30,.09);padding:7px 10px;clip-path:var(--chamfer-sm);white-space:nowrap}
 .worker p{font-size:.9rem;color:var(--muted);margin:6px 0 0}
 .worker .st{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
 .worker .st::before{content:"● ";text-shadow:0 0 7px var(--green)}
@@ -279,12 +310,20 @@ ol.steps{padding-left:20px;color:var(--chrome)}ol.steps li{margin:8px 0}
 #heroLabels{z-index:3}
 .gl-label{position:absolute;left:0;top:0;font:700 13px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:5px 9px;background:rgba(4,6,11,.82);border:1px solid currentColor;pointer-events:none;transform:translate(-50%,-50%)}
 @media(max-width:640px){.gl-label{font-size:11px;padding:4px 7px}}
-.hero.mode2d .gl-labels{display:none}
-.flatgrid{position:absolute;inset:0;z-index:4;overflow:auto;padding:158px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-content:start;background:radial-gradient(120% 90% at 50% 0%,#0d1218 0%,var(--void) 70%)}
-@media(max-width:640px){.flatgrid{padding-top:196px}}
-.hero.mode2d .hero-grid,.hero.mode2d .core-hud,.hero.mode2d .neural-cc,.hero.mode2d .perfbar,.hero.mode2d .hero-hud,.hero.mode2d .district-tag,.hero.mode2d .gl-labels{display:none}
-.hero.mode2d .hero-in{z-index:6}
-.hero.mode2d{min-height:84vh}
+/* terminal bank: NEURO + the five worker avatars, in 3D */
+.term-stage{position:relative;margin:2px 14px 0;background:#04060b;border:1px solid var(--line);overflow:hidden}
+.term-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.term-stage .vp-tag{position:absolute;top:10px;left:12px;z-index:3;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--chrome);background:rgba(4,6,11,.75);border:1px solid var(--line2);padding:6px 10px}
+.term-stage .vp-tag b{color:var(--red-hot)}
+.term-stage .vp-live{position:absolute;top:10px;right:12px;z-index:3;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb3ab;background:rgba(4,6,11,.75);border:1px solid var(--red-deep);padding:6px 10px}
+.term-stage .vp-live::before{content:"● ";color:var(--red);text-shadow:0 0 8px var(--red)}
+.term-roster{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 16px}
+.term-chip{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);background:#05070c;border:1px solid var(--line);padding:8px 11px;clip-path:var(--chamfer-sm);transition:border-color .3s,color .3s,box-shadow .3s}
+.term-chip i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(34,216,242,.8);flex:none}
+.term-chip.cmd{color:#ffb3ab;border-color:var(--red-deep)}
+.term-chip.cmd i{background:var(--red-hot);box-shadow:0 0 9px rgba(255,42,30,.9)}
+.term-chip.on{color:#fff;border-color:var(--cyan);box-shadow:0 0 0 1px rgba(34,216,242,.35),0 0 16px rgba(34,216,242,.18)}
+.term-chip.cmd.on{border-color:var(--red);box-shadow:0 0 0 1px rgba(255,42,30,.4),0 0 16px rgba(255,42,30,.22)}
 .badge.wrap{white-space:normal;line-height:1.5;text-align:left}
 .sec-head .badge{max-width:100%}
 /* mesh city console */
@@ -300,13 +339,6 @@ ol.steps{padding-left:20px;color:var(--chrome)}ol.steps li{margin:8px 0}
 #meshInsp .role{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-hot);margin-top:2px}
 #meshInsp p{color:var(--muted);font-size:.9rem;margin:8px 0 0}
 #meshInsp .route-line{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--chrome);border-top:1px dashed var(--line2);padding-top:9px}
-.flatgrid[hidden]{display:none}
-.district{border:1px solid var(--line2);background:rgba(11,15,24,.92);clip-path:var(--chamfer);padding:14px;display:grid;gap:8px;align-content:start}
-.district h3{font-size:1.05rem;text-transform:uppercase;letter-spacing:.05em}
-.district p{margin:0;font-size:.84rem;color:var(--muted)}
-.district .ent{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);padding:9px 10px;cursor:pointer;color:var(--chrome);font-size:.85rem;min-height:44px}
-.district .ent:hover{border-color:var(--cyan)}
-.district .dot2{width:8px;height:8px;border-radius:50%;flex:none}
 .snapshot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:760px){.snapshot{grid-template-columns:1fr}}
 .snap{background:linear-gradient(165deg,var(--panel3),var(--panel) 55%);border:1px solid var(--line2);clip-path:var(--chamfer);padding:16px;box-shadow:0 16px 30px rgba(0,0,0,.5)}
@@ -352,7 +384,7 @@ footer strong{color:var(--ink)}
 <header class="topbar"><div class="wrap topbar-in">
   <div class="brand"><span class="mark">E</span><span>EMBER<b>54</b><small>AGENTROPOLIS · COMMAND DECK</small></span></div>
   <nav class="nav" aria-label="Sections">
-    <a href="#meshgrid">Mesh Grid</a><a href="#workfloor">Work Floor</a><a href="#workers">Workers</a><a href="#architecture">Architecture</a><a href="#simulator">Simulator</a><a href="#payrail">PAYRAIL</a><a href="#prototype">P0 Results</a><a href="#p1">P1 Plan</a>
+    <a href="#meshgrid">Mesh Grid</a><a href="#terminalbank">Terminal Bank</a><a href="#workfloor">Work Floor</a><a href="#workers">Workers</a><a href="#architecture">Architecture</a><a href="#simulator">Simulator</a><a href="#payrail">PAYRAIL</a><a href="#prototype">P0 Results</a><a href="#p1">P1 Plan</a>
   </nav>
   <div class="sysstat" aria-hidden="true"><span><span class="dot"></span>Grid <b>Online · Sim</b></span><span>Deck <b>54</b></span><span>Mode <b>Governed</b></span></div>
 </div></header>
@@ -360,14 +392,6 @@ footer strong{color:var(--ink)}
 <!-- HERO : 3D COMMAND VIEWPORT -->
 <div class="hero">
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="flatgrid" id="flatGrid" hidden aria-label="2D grid view of the Mesh Grid districts">
-    <div class="district"><h3>Ledger Spire</h3><p>LEDGER CORE / ATG. Evidence, receipts, provenance. 62 blocks in the mesh snapshot.</p><button class="ent" type="button" data-goto="#meshgrid"><span class="dot2" style="background:#9fb3c4"></span>Open mesh architecture</button></div>
-    <div class="district"><h3>Compute Yard</h3><p>EMBER54 worker stations and MATH54 optimization. Where tasks run.</p><button class="ent" type="button" data-goto="#workfloor"><span class="dot2" style="background:var(--cyan)"></span>Open the work floor</button></div>
-    <div class="district"><h3>Experiment Lab</h3><p>Cost simulators and benchmarks. Pricing tiers tested before any spend.</p><button class="ent" type="button" data-goto="#simulator"><span class="dot2" style="background:var(--cyan)"></span>Open the simulator</button></div>
-    <div class="district"><h3>Review Chamber</h3><p>APEX54 verification gate and ENTITY54 identity. No receipt without a pass.</p><button class="ent" type="button" data-goto="#prototype"><span class="dot2" style="background:var(--red)"></span>See verified P0 results</button></div>
-    <div class="district"><h3>Settlement</h3><p>PAYRAIL nanopayments. Meter, accrue, aggregate, settle.</p><button class="ent" type="button" data-goto="#payrail"><span class="dot2" style="background:var(--amber)"></span>Open PAYRAIL</button></div>
-    <div class="district"><h3>Command</h3><p>HERMES orchestration and the P1 reconciliation plan.</p><button class="ent" type="button" data-goto="#p1"><span class="dot2" style="background:var(--lime)"></span>Open the P1 plan</button></div>
-  </div>
   <div class="hero-shade"></div><div class="hero-scan"></div>
   <div class="gl-labels" id="heroLabels" aria-hidden="true"><span class="gl-label" style="display:none;color:#e7ebef;border-color:#e7ebef;text-shadow:0 0 10px #e7ebef">Ledger Spire</span><span class="gl-label" style="display:none;color:#cdf03a;border-color:#cdf03a;text-shadow:0 0 10px #cdf03a">Compute Yard</span><span class="gl-label" style="display:none;color:#cdf03a;border-color:#cdf03a;text-shadow:0 0 10px #cdf03a">Experiment Lab</span></div>
   <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
@@ -381,9 +405,7 @@ footer strong{color:var(--ink)}
     <div class="meshbar" aria-label="Mesh Grid state">
       <span class="mchip">mesh-state @ <b>d200e86</b></span>
       <span class="mchip ok">ledger: 62/62 links verified</span>
-      <span class="seg" role="group" aria-label="View mode">
-        <button id="m3d" type="button" aria-pressed="true">3D CITY</button><button id="m2d" type="button" aria-pressed="false">2D GRID</button>
-      </span>
+      <span class="mchip">VIEW <b>3D CITY · WEBGL ONLY</b></span>
       <span class="mchip">AGENTROPOLIS <b>×</b> EMBER54 · Mesh Grid</span>
     </div>
     <div class="hero-grid">
@@ -405,24 +427,36 @@ footer strong{color:var(--ink)}
         <figcaption>EMBER54 — Muse Ember · HERMES · MATH54 · APEX54 · PAYRAIL. Five workers, one governed pipeline.</figcaption>
       </figure>
     </div>
-    <!-- NEURAL COMMAND CENTER · AGENTROPOLIS -->
-    <section class="neural-cc" aria-label="AGENTROPOLIS neural command center: live neural network of the EMBER54 workforce, ENTITY54 identity and PAYRAIL settlement, from submission to receipt. Simulated animation.">
+    <!-- TERMINAL BANK · NEURO COMMAND · AGENTROPOLIS COMMAND UI -->
+    <section class="neural-cc" id="terminalbank" aria-label="AGENTROPOLIS Terminal Bank in 3D: NEURO, founder and commander, seated at the center command terminal of a bank of six terminals, with the five EMBER54 worker avatars W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY at their own terminals. The active worker's avatar works its terminal as the simulated task cycle runs. Simulated scene.">
       <div class="ncc-head">
         <div>
-          <div class="ncc-title">AGENTROPOLIS <span>// Neural Command Center</span></div>
-          <div class="ncc-sub">Neural mesh for the EMBER54 workforce · <b>5 workers</b> · ENTITY54 identity · PAYRAIL settlement</div>
+          <div class="ncc-title">Terminal Bank <span>// NEURO Command</span></div>
+          <div class="ncc-sub">AGENTROPOLIS Command UI · <b>NEURO</b> at the center terminal · 5 worker avatars on the bank · ENTITY54 slip required</div>
         </div>
         <div class="ncc-meta" aria-hidden="true">
           <span class="ncc-live"><i></i>Live · Simulated</span>
-          <span class="ncc-stat">Packets <b id="nccPackets">0</b></span>
-          <span class="ncc-stat">Active <b id="nccActive">SUBMISSION</b></span>
-          <span class="ncc-stat">Settled <b class="am" id="nccSettled">$0.000000</b></span>
+          <span class="ncc-stat">On bank <b>NEURO + 5</b></span>
+          <span class="ncc-stat">Active <b id="termActive">STANDBY</b></span>
+          <span class="ncc-stat">Settled <b class="am" id="termSettled">$0.000000</b></span>
         </div>
       </div>
-      <div class="ncc-stage">
-        <canvas id="nccCanvas" aria-label="Animated neural network: a task enters at Submission, passes ENTITY54 identity, is dispatched by HERMES to the five workers W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, clears the APEX54 gate, settles through PAYRAIL and seals as a Receipt. Pulses of light travel along the connections."></canvas>
+      <div class="term-stage" id="termView">
+        <canvas id="glTerm" aria-label="3D Terminal Bank: a curved bank of six glowing terminals. NEURO sits at the raised center command terminal with three screens; worker avatars W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY sit at the other terminals, working as tasks dispatch, verify and settle. Drag to orbit."></canvas>
+        <div class="gl-labels" id="termLabels" aria-hidden="true"></div>
+        <span class="vp-tag"><b>TERM CAM 54</b> · Terminal Bank</span>
+        <span class="vp-live">3D · Simulated</span>
+        <div id="glTermError" role="alert" style="display:none;position:absolute;bottom:10px;left:12px;z-index:3;background:#2a0d08;border:1px solid var(--red);color:#ffd9d4;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:7px 10px"></div>
       </div>
-      <div class="ncc-status" aria-live="polite"><span class="pulse-dot" aria-hidden="true"></span><span id="nccStatus"><b>SUBMISSION</b> · Task received, entering the mesh.</span><span class="dim" id="nccStatusSub">Chain: submission to receipt, every hop lit as it fires.</span></div>
+      <div class="ncc-status" aria-live="polite"><span class="pulse-dot" aria-hidden="true"></span><span id="termStatus"><b>NEURO</b> · At the command terminal. The bank is standing by for the next authorized task.</span><span class="dim">Every dispatch crosses NEURO's desk first: no slip, no work.</span></div>
+      <div class="term-roster" id="termRoster" aria-label="Who is on the terminal bank">
+        <span class="term-chip cmd" data-chip="neuro"><i></i>NEURO · Command</span>
+        <span class="term-chip" data-chip="0"><i></i>W-01 · DOC</span>
+        <span class="term-chip" data-chip="1"><i></i>W-02 · VIS</span>
+        <span class="term-chip" data-chip="2"><i></i>W-03 · CODE</span>
+        <span class="term-chip" data-chip="3"><i></i>W-04 · DATA</span>
+        <span class="term-chip" data-chip="4"><i></i>W-05 · VERIFY</span>
+      </div>
       <div class="ncc-chain" id="nccChain" aria-label="Chain from submission to receipt">
         <div class="ncc-step" data-step="0"><small>01 · Input</small><strong>Submission</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
         <div class="ncc-step" data-step="1"><small>02 · Identity</small><strong>ENTITY54</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
@@ -508,7 +542,7 @@ footer strong{color:var(--ink)}
 
   <!-- WORK FLOOR : WATCH THE AGENTS WORK -->
   <section id="workfloor" style="padding-top:6px">
-    <div class="sec-head"><div><div class="kicker">Live Floor · Agent Work, In View</div><h2>Watch the workforce work</h2><p>This is the command floor, modeled on agent-office environments like HERMES 3D: HERMES dispatches from the spire, a task packet flies to one of the four production stations where an Ember worker runs it, then every result passes the APEX54 verification gate before PAYRAIL issues the receipt. Packets the gate rejects turn red and die on the floor. No receipt without verification. <strong>Simulated loop</strong>: no live inference runs here.</p></div><span class="badge b-red">Simulated · Not Live Data</span></div>
+    <div class="sec-head"><div><div class="kicker">Live Floor · Agent Work, In View</div><h2>Watch the workforce work</h2><p>This is the command floor, modeled on agent-office environments like HERMES 3D: HERMES dispatches from the spire, a task packet flies to one of the four production stations where an Ember worker avatar runs it, then every result passes the APEX54 verification gate, where the W-05 VERIFY avatar stands watch, before PAYRAIL issues the receipt. Packets the gate rejects turn red and die on the floor. No receipt without verification. <strong>Simulated loop</strong>: no live inference runs here.</p></div><span class="badge b-red">Simulated · Not Live Data</span></div>
     <div class="floor-grid">
       <div class="viewport" id="floorView">
         <canvas id="gl2" aria-label="3D command floor: HERMES dispatch spire, four Ember worker stations with robot operators, the APEX54 verification gate, and the PAYRAIL receipt vault, with task packets moving between them"></canvas>
@@ -542,12 +576,17 @@ footer strong{color:var(--ink)}
   <!-- WORKERS -->
   <section id="workers" style="padding-top:14px">
     <div class="sec-head"><div><div class="kicker">01 · The Workforce</div><h2>Five workers. One job: finished work.</h2><p>Each worker is bounded, costed and verified. A worker can perform a task, consume intelligence, produce work and accrue compensation, but compensation releases only after verification.</p></div></div>
+    <div class="commander">
+      <div class="avatar neuro" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-set l"></span><span class="a-set r"></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div>
+      <div class="c-txt"><h3>NEURO <span>· Founder &amp; Commander</span></h3><p>NEURO sits at the center of the Terminal Bank above and authorizes every dispatch. The five workers below are avatars on her bank: each one works only on a task her desk cleared through ENTITY54, and gets paid only after verification.</p></div>
+      <span class="c-tag">On the bank · Command terminal</span>
+    </div>
     <div class="workers">
-      <article class="worker cy"><div class="num">W-01 // DOC</div><div class="glyph" aria-hidden="true">▭</div><h3>Document Intelligence</h3><p>Extract, classify and summarize documents.</p><div class="st">Station ready</div></article>
-      <article class="worker"><div class="num">W-02 // VIS</div><div class="glyph" aria-hidden="true">◎</div><h3>Visual Intelligence</h3><p>Analyze screenshots and images.</p><div class="st">Station ready</div></article>
-      <article class="worker cy"><div class="num">W-03 // CODE</div><div class="glyph" aria-hidden="true">&lt;/&gt;</div><h3>Code Worker</h3><p>Generate and test bounded coding tasks.</p><div class="st">Station ready</div></article>
-      <article class="worker"><div class="num">W-04 // DATA</div><div class="glyph" aria-hidden="true">≡</div><h3>Data Worker</h3><p>Transform and validate structured data.</p><div class="st">Station ready</div></article>
-      <article class="worker rd"><div class="num">W-05 // VERIFY</div><div class="glyph" aria-hidden="true">✓</div><h3>Verification Worker</h3><p>Check outputs against source evidence.</p><div class="st">Gate armed</div></article>
+      <article class="worker cy"><div class="num">W-01 // DOC</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Document Intelligence</h3><p>Extract, classify and summarize documents.</p><div class="st">Avatar on bank</div></article>
+      <article class="worker"><div class="num">W-02 // VIS</div><div class="avatar" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Visual Intelligence</h3><p>Analyze screenshots and images.</p><div class="st">Avatar on bank</div></article>
+      <article class="worker cy"><div class="num">W-03 // CODE</div><div class="avatar" aria-hidden="true"><span class="a-set l"></span><span class="a-set r"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Code Worker</h3><p>Generate and test bounded coding tasks.</p><div class="st">Avatar on bank</div></article>
+      <article class="worker"><div class="num">W-04 // DATA</div><div class="avatar amber" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Data Worker</h3><p>Transform and validate structured data.</p><div class="st">Avatar on bank</div></article>
+      <article class="worker rd"><div class="num">W-05 // VERIFY</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Verification Worker</h3><p>Check outputs against source evidence.</p><div class="st">Avatar at gate</div></article>
     </div>
     <p class="note">First working demonstration: <strong>document verification</strong>. EMBER54 was selected over two related concepts, EMBER VERIFY (evidence-based document and claim verification) and EMBER ACADEMY (affordable personalized learning agents). Verification lives inside EMBER54 as Worker 5 and the APEX54 gate.</p>
   </section>
@@ -1194,6 +1233,10 @@ window.EmberSim=(function(){
       var gateLampMat=new THREE.MeshStandardMaterial({color:0x0a141c,emissive:0x22d8f2,emissiveIntensity:1.4,roughness:0.4,metalness:0.3});
       var gLamp=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.1,0.1),gateLampMat); gLamp.position.set(0,2.32,0.2); gate.add(gLamp);
       makeLabel('APEX54 · GATE','#ff8d84',gate,0,3.0,0);
+      /* W-05 VERIFY avatar stands at the gate: every worker is an avatar */
+      var gateBot=makeBot(0xff2a1e); gateBot.position.set(1.45,0,0.5); gateBot.rotation.y=-0.55; gate.add(gateBot);
+      var gateHead=gateBot.userData.head;
+      makeLabel('W-05 VERIFY','#ff8d84',gate,1.45,2.2,0.5);
       var gatePt=new THREE.Vector3(5.2,1.3,-2.2);
 
       /* PAYRAIL vault */
@@ -1248,6 +1291,7 @@ window.EmberSim=(function(){
         if(t-lastR<0.03||!floorVisible) return;
         lastR=t;
         beacon.scale.setScalar(1+Math.sin(t*3)*0.15);
+        gateHead.position.y=1.4+Math.sin(t*1.8+2)*0.016; gateHead.rotation.y=Math.sin(t*0.7)*0.3;
         for(var i=0;i<stations.length;i++){ var stn=stations[i];
           if(stn.active){ stn.head.position.y=1.4+Math.sin(t*11)*0.035; stn.lampMat.emissiveIntensity=1.6+Math.sin(t*11)*0.9; }
           else{ stn.head.position.y=1.4+Math.sin(t*1.4+i)*0.012; stn.lampMat.emissiveIntensity=0.7; } }
@@ -1306,30 +1350,11 @@ window.EmberSim=(function(){
 })();
 </script>
 <script>
-/* ============ MESH GRID FRAME · view toggle + perf chips ============
-   3D CITY shows the hero WebGL city; 2D GRID swaps in the district
-   card view (parity with the Mesh Grid preview build). Perf chips
+/* ============ MESH GRID FRAME · perf chips ============
+   The hero is WebGL 3D only. Perf chips
    measure this page on this device: frame-time EMA, device pixel
    ratio, and an approximate draw-call count. Local readout only. */
 (function(){
-  var b3=document.getElementById('m3d'), b2=document.getElementById('m2d'),
-      gl=document.getElementById('gl'), flat=document.getElementById('flatGrid');
-  function setMode(m){
-    if(b3) b3.setAttribute('aria-pressed', m==='3d' ? 'true' : 'false');
-    if(b2) b2.setAttribute('aria-pressed', m==='2d' ? 'true' : 'false');
-    if(gl) gl.style.visibility = m==='3d' ? 'visible' : 'hidden';
-    if(flat) flat.hidden = m!=='2d';
-    var hero=gl ? gl.parentElement : null;
-    if(hero) hero.classList.toggle('mode2d', m==='2d');
-  }
-  if(b3) b3.addEventListener('click',function(){ setMode('3d'); });
-  if(b2) b2.addEventListener('click',function(){ setMode('2d'); });
-  if(flat) flat.addEventListener('click',function(e){
-    var b=e.target.closest('[data-goto]'); if(!b) return;
-    setMode('3d');
-    var t=document.querySelector(b.getAttribute('data-goto'));
-    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
-  });
   var hMs=document.getElementById('hMs'), hDpr=document.getElementById('hDpr'),
       hTier=document.getElementById('hTier'), hCalls=document.getElementById('hCalls');
   if(hDpr) hDpr.textContent='dpr '+(window.devicePixelRatio||1).toFixed(2);
@@ -1599,173 +1624,285 @@ window.EmberSim=(function(){
   }
 })();
 </script>
+
 <script>
-/* ============ NEURAL COMMAND CENTER · 2D neural mesh ============
-   Canvas 2D (no WebGL, no dependency on three.js). A layered
-   neural graph: SUBMISSION -> ENTITY54 -> HERMES -> five workers
-   -> APEX54 GATE -> PAYRAIL -> RECEIPT, plus faint mesh links
-   between workers. Light pulses travel the edges; nodes breathe
-   and flare in sequence so the whole chain from submission to
-   receipt fires hop by hop. Simulated animation, labeled as such. */
+/* ============ TERMINAL BANK · NEURO command, in 3D ============
+   AGENTROPOLIS Command UI: a bank of six terminals in 3D. NEURO,
+   founder and commander, sits at the raised center command
+   terminal with three screens; the five worker avatars (W-01 DOC,
+   W-02 VIS, W-03 CODE, W-04 DATA, W-05 VERIFY) sit at the bank in
+   front of her. Every worker is an avatar at a terminal, no flat
+   icons. The EmberSim cycle drives the bank: NEURO
+   clears the slip, the packet flies to the active worker, W-05
+   checks it at the end of the bank, and the receipt returns to
+   NEURO's desk. Lazy-inits in view. Labeled simulation. */
 (function(){
-  var canvas=document.getElementById('nccCanvas');
-  if(!canvas||!canvas.getContext) return;
-  var ctx=canvas.getContext('2d');
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var statusEl=document.getElementById('nccStatus'), activeEl=document.getElementById('nccActive'),
-      packetsEl=document.getElementById('nccPackets'), settledEl=document.getElementById('nccSettled');
+  var view=document.getElementById('termView'), canvas=document.getElementById('glTerm'),
+      errBox=document.getElementById('glTermError');
+  var statusEl=document.getElementById('termStatus'), activeEl=document.getElementById('termActive'),
+      settledEl=document.getElementById('termSettled');
   var stepsEls=document.querySelectorAll('#nccChain .ncc-step');
-
-  var CY='#22d8f2', CYH='#5ff0ff', RD='#ff4a2d', AM='#ffb02e', GN='#3ddc84', WH='#eef2f8';
-  /* nx,ny are fractions of the stage. layout: 'wide' | 'tall' (narrow screens stack the mesh) */
-  var NODES=[
-    {id:'submit', label:'SUBMISSION', sub:'TASK IN', glyph:'\u2192', color:CY,  wide:[0.065,0.50], tall:[0.50,0.05], step:0},
-    {id:'entity', label:'ENTITY54', sub:'IDENTITY', glyph:'ID', color:CY, wide:[0.185,0.50], tall:[0.50,0.165], step:1},
-    {id:'hermes', label:'HERMES', sub:'DISPATCH', glyph:'H', color:CYH, wide:[0.315,0.50], tall:[0.50,0.28], step:2, big:true},
-    {id:'w01', label:'W-01 DOC', sub:'DOCUMENTS', glyph:'\u25AD', color:CY, wide:[0.515,0.12], tall:[0.14,0.435], step:3},
-    {id:'w02', label:'W-02 VIS', sub:'VISION', glyph:'\u25CE', color:CY, wide:[0.515,0.31], tall:[0.32,0.435], step:3},
-    {id:'w03', label:'W-03 CODE', sub:'CODE', glyph:'</>', color:CYH, wide:[0.515,0.50], tall:[0.50,0.435], step:3},
-    {id:'w04', label:'W-04 DATA', sub:'DATA', glyph:'\u2261', color:CY, wide:[0.515,0.69], tall:[0.68,0.435], step:3},
-    {id:'w05', label:'W-05 VERIFY', sub:'VERIFY', glyph:'\u2713', color:RD, wide:[0.515,0.88], tall:[0.86,0.435], step:3},
-    {id:'gate', label:'APEX54', sub:'GATE', glyph:'\u25C6', color:RD, wide:[0.695,0.50], tall:[0.50,0.575], step:4},
-    {id:'payrail', label:'PAYRAIL', sub:'SETTLE', glyph:'$', color:AM, wide:[0.83,0.50], tall:[0.50,0.715], step:5},
-    {id:'receipt', label:'RECEIPT', sub:'SEALED', glyph:'\u2B21', color:GN, wide:[0.935,0.50], tall:[0.50,0.875], step:6}
-  ];
-  var byId={}; NODES.forEach(function(n){ byId[n.id]=n; });
-  var EDGES=[
-    ['submit','entity',1],['entity','hermes',1],['hermes','w01',1],['hermes','w02',1],['hermes','w03',1],['hermes','w04',1],['hermes','w05',1],
-    ['w01','gate',1],['w02','gate',1],['w03','gate',1],['w04','gate',1],['w05','gate',1],
-    ['gate','payrail',1],['payrail','receipt',1],
-    ['w01','w02',0],['w02','w03',0],['w03','w04',0],['w04','w05',0],['entity','w03',0],['hermes','gate',0]
-  ];
-  var STEP_INFO=[
-    {name:'SUBMISSION', text:'Task received, entering the mesh.'},
-    {name:'ENTITY54', text:'Identity checked. Worker authority verified before any work runs.'},
-    {name:'HERMES', text:'Dispatching. The task is split and routed to the workforce.'},
-    {name:'WORKERS', text:'Executing in parallel lanes.'},
-    {name:'APEX54 GATE', text:'Verification gate. Output checked against source evidence.'},
-    {name:'PAYRAIL', text:'Settling. Compensation accrues in nano-dollars, released on proof.'},
-    {name:'RECEIPT', text:'Receipt sealed and hash-linked. Chain complete, restarting.'}
-  ];
-  var WORKER_MSGS=['W-01 DOC extracting the document.','W-02 VIS reading the image.','W-03 CODE running the bounded task.','W-04 DATA validating the rows.','W-05 VERIFY checking output against evidence.'];
-  var W=0,H=0,DPR=1, mode='wide';
-  function resize(){
-    var r=canvas.getBoundingClientRect(); if(!r.width) return;
-    DPR=Math.min(2,window.devicePixelRatio||1);
-    W=r.width; H=r.height; mode=(W<640)?'tall':'wide';
-    canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-    ctx.setTransform(DPR,0,0,DPR,0,0);
+  var chips={};
+  var chipEls=document.querySelectorAll('#termRoster .term-chip');
+  for(var ci=0;ci<chipEls.length;ci++) chips[chipEls[ci].getAttribute('data-chip')]=chipEls[ci];
+  function setChip(k,on){ var c=chips[k]; if(c) c.classList.toggle('on',!!on); }
+  function clearChips(){ for(var k in chips) chips[k].classList.remove('on'); setChip('neuro',true); }
+  function setChain(s){ for(var k=0;k<stepsEls.length;k++){ var v=parseInt(stepsEls[k].getAttribute('data-step'),10);
+    stepsEls[k].classList.toggle('on', v===s); stepsEls[k].classList.toggle('done', s>=0 && v<s); } }
+  var WNAMES=['W-01 · DOC','W-02 · VIS','W-03 · CODE','W-04 · DATA','W-05 · VERIFY'];
+  if(window.EmberSim){
+    EmberSim.on(function(type,data,state){
+      if(settledEl) settledEl.textContent='$'+(state.nano/1000000000).toFixed(6);
+      if(type==='dispatch'){ clearChips(); setChip(String(data.worker),true); setChain(2);
+        if(activeEl) activeEl.textContent=WNAMES[data.worker]||'—';
+        if(statusEl) statusEl.innerHTML='<b>NEURO</b> · Slip cleared at the command terminal. '+(WNAMES[data.worker]||'Worker')+' is on it.'; }
+      else if(type==='working'){ setChain(3); }
+      else if(type==='gate'){ clearChips(); setChip('4',true); setChain(4);
+        if(activeEl) activeEl.textContent='W-05 · VERIFY';
+        if(statusEl) statusEl.innerHTML='<b>W-05 · VERIFY</b> · Checking the output against source evidence at the end of the bank.'; }
+      else if(type==='verified'){ setChain(5);
+        if(statusEl) statusEl.innerHTML='<b>APEX54</b> · Verified. NEURO releases the settlement.'; }
+      else if(type==='receipt'){ clearChips(); setChain(6);
+        if(activeEl) activeEl.textContent='NEURO · COMMAND';
+        if(statusEl) statusEl.innerHTML='<b>NEURO</b> · Receipt sealed at the command terminal. The bank is paid and the chain is closed.'; }
+      else if(type==='denied'){ clearChips(); setChip('4',true); setChain(4);
+        if(activeEl) activeEl.textContent='W-05 · DENIED';
+        if(statusEl) statusEl.innerHTML='<b>W-05 · VERIFY</b> · Evidence mismatch. NEURO holds the pay: no receipt, no settlement.'; }
+      else if(type==='standby'){ clearChips(); setChain(-1);
+        if(activeEl) activeEl.textContent='STANDBY';
+        if(statusEl) statusEl.innerHTML='<b>NEURO</b> · At the command terminal. The bank is standing by for the next authorized task.'; }
+    });
+    clearChips();
   }
-  resize(); window.addEventListener('resize',function(){ resize(); if(reduced) draw(0); });
-  function pos(n){ var p=(mode==='tall')?n.tall:n.wide; return {x:p[0]*W, y:p[1]*H}; }
-  function nodeR(n){ var base=(mode==='tall')?15:19; if(n.big) base+=6; return base*(W<420?0.82:1); }
 
-  /* faint background neurons for depth */
-  var bg=[]; for(var i=0;i<26;i++){ bg.push({x:((i*37.7)%97)/100, y:((i*53.3)%93)/100, p:i*1.37}); }
+  var started=false;
+  function boot(){ if(started) return; started=true; init(); }
+  if('IntersectionObserver' in window && view){
+    var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ boot(); io.disconnect(); } },{rootMargin:'320px'});
+    io.observe(view);
+  } else { window.addEventListener('load',function(){ setTimeout(boot,500); }); }
 
-  var step=0, stepStart=performance.now(), workerIdx=0, packets=0, settledNano=0;
-  var STEP_MS=1900;
-  var pulses=[]; /* {a,b,t,speed,color} */
-  function spawnPulse(){
-    var main=EDGES.filter(function(e){return e[2]===1;});
-    var e=main[Math.floor(Math.random()*main.length)];
-    var a=byId[e[0]], b=byId[e[1]];
-    var col=(step===a.step||step===b.step)?b.color:CY;
-    pulses.push({a:a,b:b,t:0,speed:0.55+Math.random()*0.7,color:col});
-    if(pulses.length>42) pulses.splice(0,pulses.length-42);
-  }
-  function setStep(s, now){
-    step=s; stepStart=now;
-    if(s===3){ workerIdx=(workerIdx+1)%5; }
-    if(s===0){ packets++; if(packetsEl) packetsEl.textContent=String(packets); }
-    if(s===6){ settledNano+=2710; if(settledEl) settledEl.textContent='$'+(settledNano/1000000000).toFixed(6); }
-    var info=STEP_INFO[s];
-    var txt=(s===3)?WORKER_MSGS[workerIdx]:info.text;
-    var nm=(s===3)?(['W-01 DOC','W-02 VIS','W-03 CODE','W-04 DATA','W-05 VERIFY'][workerIdx]):info.name;
-    if(statusEl) statusEl.innerHTML='<b>'+nm+'</b> \u00B7 '+txt;
-    if(activeEl) activeEl.textContent=nm;
-    for(var k=0;k<stepsEls.length;k++){ var v=parseInt(stepsEls[k].getAttribute('data-step'),10);
-      stepsEls[k].classList.toggle('on', v===s); stepsEls[k].classList.toggle('done', v<s); }
-    for(var j=0;j<5;j++) spawnPulse();
-  }
-  function draw(now){
-    var t=now/1000;
-    ctx.clearRect(0,0,W,H);
-    /* background neurons */
-    ctx.save();
-    for(var i2=0;i2<bg.length;i2++){ var bgn=bg[i2];
-      var bx=bgn.x*W, by=bgn.y*H, ba=0.10+0.07*Math.sin(t*1.4+bgn.p);
-      ctx.beginPath(); ctx.arc(bx,by,1.6,0,6.2832); ctx.fillStyle='rgba(34,216,242,'+ba.toFixed(3)+')'; ctx.fill();
-    }
-    ctx.restore();
-    /* edges */
-    for(var ei=0;ei<EDGES.length;ei++){ var e2=EDGES[ei], na=byId[e2[0]], nb=byId[e2[1]], pa=pos(na), pb=pos(nb);
-      var hot=e2[2]===1 && (na.step===step||nb.step===step) && !(na.step===3&&nb.step===4&&step!==3&&step!==4);
-      var hotChain=e2[2]===1 && ((na.step===step&&nb.step===step+1)||(nb.step===step&&na.step===step-1)||(na.step===step&&nb.step===step));
-      ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y);
-      if(e2[2]===0){ ctx.strokeStyle='rgba(34,216,242,0.07)'; ctx.lineWidth=1; }
-      else if(hotChain||hot){ ctx.strokeStyle='rgba(95,240,255,0.55)'; ctx.lineWidth=1.8; ctx.shadowColor=CY; ctx.shadowBlur=8; }
-      else { ctx.strokeStyle='rgba(34,216,242,0.20)'; ctx.lineWidth=1.2; }
-      ctx.stroke(); ctx.shadowBlur=0;
-    }
-    /* pulses */
-    for(var pi=pulses.length-1;pi>=0;pi--){ var pu=pulses[pi];
-      if(!reduced){ pu.t+=pu.speed*0.016; }
-      if(pu.t>=1){ pulses.splice(pi,1); continue; }
-      var ppa=pos(pu.a), ppb=pos(pu.b);
-      var px=ppa.x+(ppb.x-ppa.x)*pu.t, py=ppa.y+(ppb.y-ppa.y)*pu.t;
-      ctx.beginPath(); ctx.arc(px,py,3,0,6.2832); ctx.fillStyle=pu.color; ctx.shadowColor=pu.color; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0;
-      ctx.beginPath(); ctx.arc(px,py,6.5,0,6.2832); ctx.fillStyle='rgba(255,255,255,0.10)'; ctx.fill();
-    }
-    /* nodes */
-    var fs=Math.max(9, Math.min(12, W/62));
-    for(var ni=0;ni<NODES.length;ni++){ var n=NODES[ni], p=pos(n), r=nodeR(n);
-      var active=(n.step===step) && (n.step!==3 || NODES[ni]===NODES[3+workerIdx]);
-      var breathe=reduced?0:Math.sin(t*2.1+ni*0.9)*1.6;
-      var rr=r+breathe+(active?3.5:0);
-      /* halo */
-      var grad=ctx.createRadialGradient(p.x,p.y,rr*0.4,p.x,p.y,rr*2.5);
-      grad.addColorStop(0, active?'rgba(95,240,255,0.30)':'rgba(34,216,242,0.12)'); grad.addColorStop(1,'rgba(34,216,242,0)');
-      ctx.beginPath(); ctx.arc(p.x,p.y,rr*2.5,0,6.2832); ctx.fillStyle=grad; ctx.fill();
-      /* body */
-      ctx.beginPath(); ctx.arc(p.x,p.y,rr,0,6.2832); ctx.fillStyle='#0b0f18'; ctx.fill();
-      ctx.lineWidth=active?2.6:1.7; ctx.strokeStyle=n.color; ctx.shadowColor=n.color; ctx.shadowBlur=active?16:7; ctx.stroke(); ctx.shadowBlur=0;
-      /* glyph */
-      ctx.fillStyle=active?WH:n.color; ctx.font='700 '+(n.id==='entity'||n.id==='w03'?'10px':'14px')+' "IBM Plex Mono",monospace';
-      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.glyph,p.x,p.y+0.5);
-      /* labels: workers get side labels in wide mode, all labels offset away from the node in tall mode */
-      ctx.textBaseline='alphabetic';
-      if(mode==='wide' && n.step===3){
-        ctx.textAlign='left';
-        ctx.font='700 '+fs+'px "IBM Plex Mono",monospace'; ctx.fillStyle=active?WH:'#c7d0dd';
-        ctx.fillText(n.label, p.x+rr+9, p.y+1);
-        ctx.font='500 '+(fs-2.5)+'px "IBM Plex Mono",monospace'; ctx.fillStyle='#6b7689';
-        ctx.fillText(n.sub, p.x+rr+9, p.y+fs+3);
-      } else {
-        var above=(mode==='tall') && (p.y+rr+fs+5+(fs-1) > H-2);
-        var ly=above ? (p.y-rr-16) : (p.y+rr+fs+5);
-        var sy=above ? (p.y-rr-4) : (p.y+rr+fs+5+(fs-1));
-        ctx.textAlign='center';
-        ctx.font='700 '+fs+'px "IBM Plex Mono",monospace'; ctx.fillStyle=active?WH:'#c7d0dd';
-        ctx.fillText(n.label, Math.max(38,Math.min(W-38,p.x)), ly);
-        ctx.font='500 '+(fs-2.5)+'px "IBM Plex Mono",monospace'; ctx.fillStyle='#6b7689';
-        ctx.fillText(n.sub, Math.max(38,Math.min(W-38,p.x)), sy);
+  function init(){
+    if(!window.THREE){ if(errBox){ errBox.textContent='TERMINAL BANK OFFLINE · three.js failed to load'; errBox.style.display='block'; } return; }
+    try{
+      var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+      renderer.setPixelRatio(1);
+      renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+      var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04060b); scene.fog=new THREE.Fog(0x04060b,22,48);
+      var camera=new THREE.PerspectiveCamera(44,16/9,0.1,120); camera.position.set(0,5.4,13.5); camera.lookAt(0,1.15,-0.8);
+      (function(){ var c=document.createElement('canvas'); c.width=256; c.height=128; var g=c.getContext('2d');
+        var gr=g.createLinearGradient(0,0,0,128); gr.addColorStop(0,'#2c3e5c'); gr.addColorStop(0.55,'#0a0f1a'); gr.addColorStop(1,'#04060b');
+        g.fillStyle=gr; g.fillRect(0,0,256,128);
+        g.fillStyle='rgba(34,216,242,0.9)'; g.fillRect(16,30,44,12); g.fillRect(170,20,30,9);
+        g.fillStyle='rgba(255,42,30,0.9)'; g.fillRect(200,34,40,11);
+        g.fillStyle='rgba(255,255,255,0.9)'; g.fillRect(100,12,56,7);
+        var env=new THREE.CanvasTexture(c); env.mapping=THREE.EquirectangularReflectionMapping;
+        if(THREE.SRGBColorSpace) env.colorSpace=THREE.SRGBColorSpace; scene.environment=env; })();
+      scene.add(new THREE.AmbientLight(0x2a3648,0.9));
+      var key=new THREE.DirectionalLight(0xdfe9ff,1.05); key.position.set(5,11,8); scene.add(key);
+      var pC=new THREE.PointLight(0x22d8f2,1.8,32); pC.position.set(-10,4,4); scene.add(pC);
+      var pR=new THREE.PointLight(0xff2a1e,2.0,26); pR.position.set(0,5.5,-1); scene.add(pR);
+
+      var world=new THREE.Group(); scene.add(world);
+      var steel=new THREE.MeshStandardMaterial({color:0x39445c,roughness:0.38,metalness:0.85});
+      var darkSteel=new THREE.MeshStandardMaterial({color:0x1a2233,roughness:0.45,metalness:0.8});
+
+      /* floor */
+      (function(){ var c=document.createElement('canvas'); c.width=c.height=128; var g=c.getContext('2d');
+        g.fillStyle='#05070d'; g.fillRect(0,0,128,128); g.strokeStyle='rgba(34,216,242,0.5)'; g.lineWidth=2; g.strokeRect(0,0,128,128);
+        var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(20,13);
+        var fl=new THREE.Mesh(new THREE.PlaneGeometry(48,30),new THREE.MeshStandardMaterial({map:t,color:0x8fb6c9,roughness:0.85,metalness:0.35}));
+        fl.rotation.x=-Math.PI/2; fl.position.z=1; world.add(fl); })();
+
+      /* labels */
+      var termLabels=[], termLabelContainer=document.getElementById('termLabels'), termProjV=new THREE.Vector3();
+      function makeLabel(text,color,parent,x,y,z){
+        var el=document.createElement('span'); el.className='gl-label'; el.textContent=text;
+        el.style.display='none'; el.style.color=color; el.style.borderColor=color; el.style.textShadow='0 0 10px '+color;
+        if(termLabelContainer) termLabelContainer.appendChild(el);
+        var anchor=new THREE.Object3D(); anchor.position.set(x,y,z); if(parent) parent.add(anchor);
+        var item={anchor:anchor,el:el}; termLabels.push(item); return item;
       }
-    }
-  }
-  setStep(0, performance.now());
-  for(var s0=0;s0<8;s0++) spawnPulse();
-  if(reduced){ draw(900); }
-  else {
-    var visible=true, lastSpawn=0;
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.02}).observe(canvas); }
-    (function loop(now){
-      requestAnimationFrame(loop);
-      if(!visible) return;
-      if(now-stepStart>STEP_MS) setStep((step+1)%7, now);
-      if(now-lastSpawn>340){ lastSpawn=now; spawnPulse(); }
-      draw(now);
-    })(performance.now());
+      function projectTermLabels(){
+        if(!termLabels.length) return;
+        var w=view.clientWidth, h=view.clientHeight; if(!w||!h) return;
+        for(var li=0; li<termLabels.length; li++){ var it=termLabels[li];
+          it.anchor.getWorldPosition(termProjV); termProjV.project(camera);
+          if(termProjV.z>1){ it.el.style.display='none'; } else { it.el.style.display='block';
+            var px=(termProjV.x*0.5+0.5)*w, py=(-termProjV.y*0.5+0.5)*h;
+            var bp=window.innerWidth<=640;
+            if(it.hw===undefined||it.bp!==bp){ it.bp=bp; it.hw=it.el.offsetWidth/2; it.hh=it.el.offsetHeight/2; }
+            px=Math.max(it.hw+2,Math.min(w-it.hw-2,px)); py=Math.max(it.hh+2,Math.min(h-it.hh-2,py));
+            it.el.style.left=px+'px'; it.el.style.top=py+'px'; } }
+      }
+
+      function screenTex(hue,title){
+        var c=document.createElement('canvas'); c.width=256; c.height=160; var g=c.getContext('2d');
+        g.fillStyle='#060b14'; g.fillRect(0,0,256,160); g.fillStyle=hue; g.fillRect(0,0,256,26);
+        if(title){ g.fillStyle='#04060b'; g.font='700 15px monospace'; g.fillText(title,10,18); }
+        for(var i=0;i<7;i++){ g.fillStyle='rgba(160,210,240,'+(0.3+Math.random()*0.5)+')'; g.fillRect(10,40+i*16,50+Math.random()*190,6); }
+        g.fillStyle=hue; g.fillRect(10,146,60,5);
+        return new THREE.CanvasTexture(c);
+      }
+
+      /* back wall command boards */
+      (function(){
+        var wall=new THREE.Mesh(new THREE.PlaneGeometry(46,10),new THREE.MeshStandardMaterial({color:0x0a0f1a,roughness:0.9,metalness:0.3}));
+        wall.position.set(0,5,-7.5); world.add(wall);
+        var boards=[[-11.5,4.6,7,3.6,'#22d8f2','MESH GRID'],[0,5.1,10.5,4.4,'#ff2a1e','NEURO COMMAND'],[11.5,4.6,7,3.6,'#22d8f2','PAYRAIL']];
+        for(var b=0;b<boards.length;b++){ var bd=boards[b];
+          var fr=new THREE.Mesh(new THREE.BoxGeometry(bd[2]+0.18,bd[3]+0.18,0.08),darkSteel); fr.position.set(bd[0],bd[1],-7.42); world.add(fr);
+          var scr=new THREE.Mesh(new THREE.PlaneGeometry(bd[2],bd[3]),new THREE.MeshBasicMaterial({map:screenTex(bd[4],bd[5])}));
+          scr.position.set(bd[0],bd[1],-7.35); world.add(scr); }
+      })();
+
+      /* one seated avatar: chair, torso, head with visor, arms on the desk */
+      function makeAvatar(o){
+        var g=new THREE.Group();
+        var uniform=new THREE.MeshStandardMaterial({color:o.uniform,roughness:0.5,metalness:0.5});
+        var seat=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.09,0.55),darkSteel); seat.position.set(0,0.58,-0.28); g.add(seat);
+        var back=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.88,0.09),darkSteel); back.position.set(0,1.04,-0.55); g.add(back);
+        var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.28,0.64,14),uniform); torso.position.y=1.0; g.add(torso);
+        var sh=new THREE.Mesh(new THREE.BoxGeometry(0.57,0.15,0.27),uniform); sh.position.y=1.29; g.add(sh);
+        var core=new THREE.Mesh(new THREE.CircleGeometry(0.045,14),new THREE.MeshBasicMaterial({color:o.accent}));
+        core.position.set(0,1.08,0.245); g.add(core);
+        var armGeo=new THREE.CylinderGeometry(0.05,0.045,0.55,8);
+        var aL=new THREE.Mesh(armGeo,uniform); aL.position.set(-0.32,1.1,0.2); aL.rotation.x=1.02; aL.rotation.z=0.25; g.add(aL);
+        var aR=new THREE.Mesh(armGeo,uniform); aR.position.set(0.32,1.1,0.2); aR.rotation.x=1.02; aR.rotation.z=-0.25; g.add(aR);
+        var head=new THREE.Group(); head.position.y=1.56; g.add(head);
+        var skull=new THREE.Mesh(new THREE.SphereGeometry(0.19,20,16),o.headMat); skull.scale.y=1.12; head.add(skull);
+        var visorMat=new THREE.MeshBasicMaterial({color:o.accent});
+        var visor=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.065,0.05),visorMat); visor.position.set(0,0.02,0.165); head.add(visor);
+        if(o.hair){
+          var hairMat=new THREE.MeshStandardMaterial({color:0x0b0b0f,roughness:0.75,metalness:0.1});
+          var hTop=new THREE.Mesh(new THREE.SphereGeometry(0.205,18,14),hairMat); hTop.position.set(0,0.075,-0.028); hTop.scale.set(1,0.92,1); head.add(hTop);
+          var hBack=new THREE.Mesh(new THREE.SphereGeometry(0.19,16,12),hairMat); hBack.position.set(0,-0.03,-0.085); head.add(hBack);
+          visor.position.z=0.175;
+        }
+        if(o.headset){
+          var band=new THREE.Mesh(new THREE.TorusGeometry(0.205,0.016,8,28),darkSteel); band.rotation.y=Math.PI/2; head.add(band);
+          var cupGeo=new THREE.CylinderGeometry(0.05,0.05,0.035,10);
+          var cL=new THREE.Mesh(cupGeo,darkSteel); cL.rotation.z=Math.PI/2; cL.position.set(-0.195,0,0); head.add(cL);
+          var cR=new THREE.Mesh(cupGeo,darkSteel); cR.rotation.z=Math.PI/2; cR.position.set(0.195,0,0); head.add(cR);
+        }
+        if(o.antenna){
+          var ant=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.24,6),steel); ant.position.set(0.11,0.3,0); head.add(ant);
+          var tip=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8),new THREE.MeshBasicMaterial({color:o.accent})); tip.position.set(0.11,0.43,0); head.add(tip);
+        }
+        g.userData.head=head; g.userData.visorMat=visorMat;
+        return g;
+      }
+
+      /* one terminal: desk, glowing screen(s), lamp strip, avatar behind it.
+         The whole station group sits at (x, baseY, z) so NEURO's command
+         terminal can ride her raised platform. */
+      function makeTerminal(o){
+        var st=new THREE.Group(); st.position.set(o.x,o.baseY||0,o.z); st.rotation.y=o.rot||0; world.add(st);
+        var w=o.w||1.8;
+        var desk=new THREE.Mesh(new THREE.BoxGeometry(w,0.75,0.95),darkSteel); desk.position.y=0.38; st.add(desk);
+        var top=new THREE.Mesh(new THREE.BoxGeometry(w+0.12,0.08,1.05),steel); top.position.y=0.8; st.add(top);
+        var lampMat=new THREE.MeshStandardMaterial({color:0x0a141c,emissive:o.accent,emissiveIntensity:0.8,roughness:0.4,metalness:0.3});
+        var lamp=new THREE.Mesh(new THREE.BoxGeometry(w-0.2,0.055,0.055),lampMat); lamp.position.set(0,0.87,0.5); st.add(lamp);
+        var screens=o.screens||1;
+        for(var m=0;m<screens;m++){
+          var off=screens===1?0:(m-1)*1.12;
+          var scr=new THREE.Mesh(new THREE.PlaneGeometry(1.12,0.68),new THREE.MeshBasicMaterial({map:screenTex(o.hue,o.title)}));
+          scr.position.set(off,1.44,-0.3); scr.rotation.x=-0.2; if(screens>1) scr.rotation.y=-off*0.16; st.add(scr);
+          var stand=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.5,0.08),steel); stand.position.set(off,1.06,-0.34); st.add(stand);
+        }
+        var av=makeAvatar(o.avatar); av.position.set(0,0,-0.88); if(o.scale) av.scale.setScalar(o.scale); st.add(av);
+        makeLabel(o.label,o.css,st,0,o.labelY||2.25,-0.7);
+        return {point:new THREE.Vector3(o.x,(o.baseY||0)+2.05,o.z-0.5),head:av.userData.head,visorMat:av.userData.visorMat,lampMat:lampMat,active:false,gateFlash:0};
+      }
+
+      var helmetMat=new THREE.MeshStandardMaterial({color:0x232f47,roughness:0.35,metalness:0.75});
+      var skinMat=new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:0.62,metalness:0.05});
+      var ACC=[0x22d8f2,0x22d8f2,0x5ff0ff,0xffb02e,0xff2a1e], HUE=['#22d8f2','#22d8f2','#5ff0ff','#ffb02e','#ff2a1e'],
+          UNIF=[0x2c4a66,0x2c4a66,0x35486b,0x5c4517,0x571d16], TITLES=['W-01 DOC','W-02 VIS','W-03 CODE','W-04 DATA','W-05 VERIFY'];
+      var workers=[], xs=[-6.8,-3.4,0,3.4,6.8];
+      for(var s=0;s<5;s++){
+        workers.push(makeTerminal({x:xs[s],z:1.5-Math.abs(xs[s])*0.07,rot:-xs[s]*0.04,w:1.8,screens:1,
+          accent:ACC[s],hue:HUE[s],title:TITLES[s],label:WNAMES[s].replace(' · ',' '),css:'#9fd0ff',
+          avatar:{uniform:UNIF[s],accent:ACC[s],headMat:helmetMat,antenna:(s===1||s===3),headset:(s===2)}}));
+      }
+
+      /* NEURO: raised command platform, wide desk, three screens, red ring */
+      var neuroPlat=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.5,6.0),darkSteel); neuroPlat.position.set(0,0.25,-3.9); world.add(neuroPlat);
+      var neuroRingMat=new THREE.MeshStandardMaterial({color:0x330d08,emissive:0xff2a1e,emissiveIntensity:1.6,roughness:0.4,metalness:0.3});
+      var neuroRing=new THREE.Mesh(new THREE.TorusGeometry(2.9,0.05,10,64),neuroRingMat);
+      neuroRing.rotation.x=Math.PI/2; neuroRing.position.set(0,0.53,-3.9); world.add(neuroRing);
+      var neuro=makeTerminal({x:0,z:-3.4,baseY:0.5,w:3.3,screens:3,accent:0xffb02e,hue:'#ff2a1e',title:'NEURO CMD',
+        label:'NEURO · COMMAND',css:'#ff8d84',labelY:2.9,scale:1.12,
+        avatar:{uniform:0x9c130a,accent:0xffb02e,headMat:skinMat,hair:true,headset:true}});
+      neuro.point.set(0,3.3,-3.9);
+
+      /* the packet: NEURO -> worker -> W-05 -> back to NEURO */
+      var pkt=new THREE.Mesh(new THREE.OctahedronGeometry(0.16),new THREE.MeshBasicMaterial({color:0x9be9ff}));
+      pkt.visible=false; world.add(pkt);
+      var anim={active:false,from:new THREE.Vector3(),to:new THREE.Vector3(),start:0,dur:0.8,mode:'fly'};
+      var perfT=0, neuroPulse=0, curWorker=-1;
+      var speedMul=(window.EmberSim&&EmberSim.isReduced)?0.35:1;
+      function flyTo(to,dur,mode){ anim.from.copy(pkt.position); anim.to.copy(to); anim.start=perfT; anim.dur=dur*speedMul; anim.mode=mode; anim.active=true; pkt.visible=true; }
+      if(window.EmberSim){
+        EmberSim.on(function(type,data){
+          if(type==='dispatch'){ pkt.material.color.setHex(0x9be9ff); pkt.scale.setScalar(1); pkt.position.copy(neuro.point); curWorker=data.worker; neuroPulse=1;
+            if(workers[data.worker]) flyTo(workers[data.worker].point,0.85,'fly'); }
+          else if(type==='working'){ if(curWorker>=0&&workers[curWorker]) workers[curWorker].active=true; }
+          else if(type==='gate'){ if(curWorker>=0&&workers[curWorker]) workers[curWorker].active=false; workers[4].active=true; flyTo(workers[4].point,0.75,'fly'); }
+          else if(type==='verified'){ workers[4].gateFlash=perfT+0.7; workers[4].visorMat.color.setHex(0x3ddc84); }
+          else if(type==='receipt'){ workers[4].active=false; workers[4].visorMat.color.setHex(0xff2a1e); neuroPulse=1; flyTo(neuro.point,0.75,'shrink'); }
+          else if(type==='denied'){ workers[4].active=false; workers[4].gateFlash=perfT+0.8; pkt.material.color.setHex(0xff2a1e);
+            flyTo(new THREE.Vector3(workers[4].point.x,0.15,workers[4].point.z+0.9),0.6,'shrink'); }
+        });
+      }
+
+      /* drag to orbit the bank */
+      var tYaw=0, tTarget=0, tDrag=false, tLast=0;
+      canvas.addEventListener('pointerdown',function(e){ tDrag=true; tLast=e.clientX; });
+      window.addEventListener('pointermove',function(e){ if(!tDrag) return; tTarget+=(e.clientX-tLast)*0.003; tTarget=Math.max(-0.38,Math.min(0.38,tTarget)); tLast=e.clientX; });
+      window.addEventListener('pointerup',function(){ tDrag=false; });
+
+      var termVisible=false;
+      if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ termVisible=en[0].isIntersecting; },{threshold:0.05}).observe(view); } else { termVisible=true; }
+      function resize(){
+        var w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return;
+        var s=Math.min(1,1024/w,640/h);
+        renderer.setSize(Math.max(320,Math.round(w*s)),Math.max(200,Math.round(h*s)),false);
+        camera.aspect=w/h; camera.updateProjectionMatrix();
+      }
+      resize(); window.addEventListener('resize',resize);
+
+      var t0=performance.now(), lastR=-1;
+      function frame(){
+        requestAnimationFrame(frame);
+        var t=(performance.now()-t0)/1000; perfT=t;
+        if(t-lastR<0.03||!termVisible) return;
+        lastR=t;
+        for(var i=0;i<workers.length;i++){ var wk=workers[i];
+          if(wk.active){ wk.head.position.y=1.56+Math.sin(t*11+i)*0.03; wk.head.rotation.y=Math.sin(t*3+i)*0.14; wk.lampMat.emissiveIntensity=1.7+Math.sin(t*11)*0.8; }
+          else{ wk.head.position.y=1.56+Math.sin(t*1.4+i*1.3)*0.012; wk.head.rotation.y=Math.sin(t*0.6+i)*0.2; wk.lampMat.emissiveIntensity=0.8; }
+          if(perfT>wk.gateFlash && i===4 && wk.gateFlash>0) wk.visorMat.color.setHex(0xff2a1e);
+        }
+        neuroPulse*=0.95;
+        neuro.head.position.y=1.56+Math.sin(t*1.1)*0.014;
+        neuro.head.rotation.y=Math.sin(t*0.45)*0.32;
+        neuro.lampMat.emissiveIntensity=1.1+neuroPulse*1.8;
+        neuroRingMat.emissiveIntensity=1.6+neuroPulse*2.2;
+        neuroRing.scale.setScalar(1+neuroPulse*0.05);
+        if(anim.active){
+          var k=(t-anim.start)/Math.max(anim.dur,0.01); if(k>=1){ k=1; anim.active=false; if(anim.mode==='shrink') pkt.visible=false; }
+          pkt.position.lerpVectors(anim.from,anim.to,k);
+          pkt.position.y+=Math.sin(k*Math.PI)*0.5;
+          pkt.rotation.y+=0.15; pkt.rotation.x+=0.06;
+          if(anim.mode==='shrink') pkt.scale.setScalar(Math.max(0.15,1-k*0.85));
+        } else if(pkt.visible){ pkt.rotation.y+=0.03; }
+        tYaw+=(tTarget-tYaw)*0.07;
+        world.rotation.y=tYaw+Math.sin(t*0.1)*0.025;
+        renderer.render(scene,camera);
+        projectTermLabels();
+      }
+      frame();
+    }catch(err){ if(errBox){ errBox.textContent='TERMINAL BANK OFFLINE · '+err.message; errBox.style.display='block'; } }
   }
 })();
 </script>
