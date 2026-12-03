@@ -445,11 +445,11 @@ footer strong{color:var(--ink)}
       </figure>
     </div>
     <!-- TERMINAL BANK · NEURO COMMAND · AGENTROPOLIS COMMAND UI -->
-    <section class="neural-cc" id="terminalbank" aria-label="AGENTROPOLIS Terminal Bank in 3D: NEURO, founder and commander, with long straight cyan hair and a black bomber, seated with her back to the room at the center command terminal of a bank of six terminals, facing her three monitors, with the five EMBER54 worker agents shown as people, W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, seated at their own terminals. The active agent works its terminal as the simulated task cycle runs. Simulated scene.">
+    <section class="neural-cc" id="terminalbank" aria-label="AGENTROPOLIS Terminal Bank in 3D, styled like the AGENTROPOLIS COMMAND room: NEURO, founder and commander, a human figure with long straight cyan hair down her back and a black bomber, seated large at the center with her back to the viewer at the command terminal, facing her three monitors, a lit city skyline and a floating wireframe city hologram behind the bank, with the five EMBER54 worker agents shown as people, W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, seated at their own terminals. The active agent works its terminal as the simulated task cycle runs. Simulated scene.">
       <div class="ncc-head">
         <div>
           <div class="ncc-title">Terminal Bank <span>// NEURO Command</span></div>
-          <div class="ncc-sub">AGENTROPOLIS Command UI · <b>NEURO</b> at the center terminal · 5 worker agents, shown as people, on the bank · ENTITY54 slip required</div>
+          <div class="ncc-sub">AGENTROPOLIS Command UI · <b>NEURO</b> at the center terminal, back to the room, cyan hair down her back · 5 worker agents, shown as people, on the bank · ENTITY54 slip required</div>
         </div>
         <div class="ncc-meta" aria-hidden="true">
           <span class="ncc-live"><i></i>Live · Simulated</span>
@@ -1687,8 +1687,11 @@ window.EmberSim=(function(){
    AGENTROPOLIS Command UI: a bank of six terminals in 3D. NEURO,
    founder and commander, sits at the raised center command
    terminal with three screens, shown as herself: long straight
-   cyan hair, black AGENTROPOLIS bomber and hoodie, seated with
-   her back to the room, facing her monitors. The five worker
+   cyan hair down her back, black AGENTROPOLIS bomber and hoodie,
+   seated large at the center with her back to the camera, facing
+   her monitors, a lit city skyline and a floating wireframe city
+   hologram behind the bank, like the AGENTROPOLIS COMMAND room.
+   The five worker
    agents (W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA, W-05 VERIFY)
    are people seated at the bank in front of her. The EmberSim cycle drives the bank: NEURO
    clears the slip, the packet flies to the active worker, W-05
@@ -1747,7 +1750,7 @@ window.EmberSim=(function(){
       renderer.setPixelRatio(1);
       renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
       var scene=new THREE.Scene(); scene.background=new THREE.Color(0x04060b); scene.fog=new THREE.Fog(0x04060b,22,48);
-      var camera=new THREE.PerspectiveCamera(44,16/9,0.1,120); camera.position.set(0,5.4,13.5); camera.lookAt(0,1.15,-0.8);
+      var camera=new THREE.PerspectiveCamera(46,16/9,0.1,120); camera.position.set(0,4.1,11.2); camera.lookAt(0,1.35,-0.6);
       (function(){ var c=document.createElement('canvas'); c.width=256; c.height=128; var g=c.getContext('2d');
         var gr=g.createLinearGradient(0,0,0,128); gr.addColorStop(0,'#2c3e5c'); gr.addColorStop(0.55,'#0a0f1a'); gr.addColorStop(1,'#04060b');
         g.fillStyle=gr; g.fillRect(0,0,256,128);
@@ -1930,11 +1933,39 @@ window.EmberSim=(function(){
       (function(){
         var wall=new THREE.Mesh(new THREE.PlaneGeometry(46,10),new THREE.MeshStandardMaterial({color:0x0a0f1a,roughness:0.9,metalness:0.3}));
         wall.position.set(0,5,-7.5); world.add(wall);
-        var boards=[[-11.5,4.6,7,3.6,'#22d8f2','MESH GRID'],[0,5.1,10.5,4.4,'#ff2a1e','NEURO COMMAND'],[11.5,4.6,7,3.6,'#22d8f2','PAYRAIL']];
+        var boards=[[-11,5.9,6.4,2.9,'#22d8f2','MESH GRID'],[0,6.2,9,3.1,'#ff2a1e','NEURO COMMAND'],[11,5.9,6.4,2.9,'#22d8f2','PAYRAIL']];
         for(var b=0;b<boards.length;b++){ var bd=boards[b];
           var fr=new THREE.Mesh(new THREE.BoxGeometry(bd[2]+0.18,bd[3]+0.18,0.08),darkSteel); fr.position.set(bd[0],bd[1],-7.42); world.add(fr);
           var scr=new THREE.Mesh(new THREE.PlaneGeometry(bd[2],bd[3]),new THREE.MeshBasicMaterial({map:screenTex(bd[4],bd[5],true)}));
           scr.position.set(bd[0],bd[1],-7.35); world.add(scr); }
+      })();
+
+      /* command room backdrop, like the AGENTROPOLIS COMMAND room: a lit
+         city skyline behind the bank and a wireframe city hologram with
+         an orbit ring floating over NEURO's desk */
+      var holo=null;
+      (function(){
+        var wc=document.createElement('canvas'); wc.width=64; wc.height=128; var wg=wc.getContext('2d');
+        wg.fillStyle='#0a1220'; wg.fillRect(0,0,64,128);
+        var seed=7; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+        for(var wy=8;wy<120;wy+=9){ for(var wx=6;wx<58;wx+=9){ if(rnd()>0.45){ wg.fillStyle=rnd()>0.82?'rgba(255,176,46,0.95)':'rgba(140,225,245,0.9)'; wg.fillRect(wx,wy,4,5); } } }
+        var wtex=new THREE.CanvasTexture(wc); if(THREE.SRGBColorSpace) wtex.colorSpace=THREE.SRGBColorSpace;
+        var bmat=new THREE.MeshStandardMaterial({map:wtex,color:0xbdd3e2,roughness:0.85,metalness:0.25,emissive:0x2a4a5c,emissiveIntensity:0.35,emissiveMap:wtex});
+        var bx=-17;
+        while(bx<17){ var bw=1.3+rnd()*1.5, bh=1.1+rnd()*2.1;
+          var bld=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,0.9),bmat);
+          bld.position.set(bx+bw/2,bh/2,-6.9); world.add(bld); bx+=bw+0.35+rnd()*0.7; }
+        holo=new THREE.Group(); holo.position.set(0,5.15,-5.2); world.add(holo);
+        var holoMat=new THREE.LineBasicMaterial({color:0x5ff0ff,transparent:true,opacity:0.85});
+        var holoMatR=new THREE.LineBasicMaterial({color:0xff4a2d,transparent:true,opacity:0.8});
+        var towers=[[-1.15,0.85,0.55,1.5],[ -0.45,1.25,0.6,2.1],[0.3,0.95,0.5,1.7],[0.95,0.65,0.45,1.15],[-0.05,0.5,0.42,0.9]];
+        for(var ti=0;ti<towers.length;ti++){ var tw=towers[ti];
+          var edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(tw[2],tw[3],tw[2])),ti===2?holoMatR:holoMat);
+          edges.position.set(tw[0],tw[3]/2-0.75,tw[1]-0.75); holo.add(edges); }
+        var holoRing=new THREE.Mesh(new THREE.TorusGeometry(1.85,0.022,8,72),new THREE.MeshBasicMaterial({color:0x5ff0ff}));
+        holoRing.rotation.x=Math.PI/2.45; holo.add(holoRing);
+        var holoBase=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.4,4),new THREE.MeshBasicMaterial({color:0xff2a1e,wireframe:true}));
+        holoBase.position.y=-1.05; holoBase.rotation.y=Math.PI/4; holo.add(holoBase);
       })();
 
       /* one seated PERSON: chair, torso in clothes, skin head with hair, arms on the desk.
@@ -1946,7 +1977,12 @@ window.EmberSim=(function(){
         var g=new THREE.Group();
         var uniform=new THREE.MeshStandardMaterial({color:o.uniform,roughness:o.neuroCyanHair?0.62:0.5,metalness:o.neuroCyanHair?0.25:0.4});
         var seat=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.09,0.55),darkSteel); seat.position.set(0,0.58,-0.28); g.add(seat);
-        var back=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.88,0.09),darkSteel); back.position.set(0,1.04,-0.55); g.add(back);
+        /* NEURO gets a low command-chair back: a tall back sits between the
+           camera and her hair and hides the long cyan fall down her back */
+        var back=o.neuroCyanHair
+          ? new THREE.Mesh(new THREE.BoxGeometry(0.62,0.4,0.09),darkSteel)
+          : new THREE.Mesh(new THREE.BoxGeometry(0.62,0.88,0.09),darkSteel);
+        back.position.set(0,o.neuroCyanHair?0.8:1.04,-0.55); g.add(back);
         var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.28,0.64,14),uniform); torso.position.y=1.0; g.add(torso);
         var sh=new THREE.Mesh(new THREE.BoxGeometry(0.57,0.15,0.27),uniform); sh.position.y=1.29; g.add(sh);
         if(o.neuroCyanHair){
@@ -1973,14 +2009,18 @@ window.EmberSim=(function(){
         var eR=new THREE.Mesh(eyeGeo,eyeMat); eR.position.set(0.06,0.01,0.178); head.add(eR);
         if(o.neuroCyanHair){
           /* NEURO: long straight cyan hair, the locked look used everywhere else */
-          var cyanHair=new THREE.MeshStandardMaterial({color:0x18c8e8,roughness:0.38,metalness:0.15,emissive:0x063a46,emissiveIntensity:0.9});
-          var hTop=new THREE.Mesh(new THREE.SphereGeometry(0.202,18,14),cyanHair); hTop.position.set(0,0.07,-0.02); hTop.scale.set(1,0.94,1); head.add(hTop);
+          var cyanHair=new THREE.MeshStandardMaterial({color:0x1fd2f2,roughness:0.34,metalness:0.15,emissive:0x0a4a5c,emissiveIntensity:1.15});
+          var hTop=new THREE.Mesh(new THREE.SphereGeometry(0.205,18,14),cyanHair); hTop.position.set(0,0.07,-0.02); hTop.scale.set(1,0.94,1); head.add(hTop);
           var hFringe=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.09,0.05),cyanHair); hFringe.position.set(0,0.13,0.155); head.add(hFringe);
-          var hSideGeo=new THREE.BoxGeometry(0.055,0.62,0.3);
-          var hSL=new THREE.Mesh(hSideGeo,cyanHair); hSL.position.set(-0.185,-0.24,0.01); head.add(hSL);
-          var hSR=new THREE.Mesh(hSideGeo,cyanHair); hSR.position.set(0.185,-0.24,0.01); head.add(hSR);
-          /* the long straight fall down her back: what the room sees */
-          var hLong=new THREE.Mesh(new THREE.BoxGeometry(0.35,1.02,0.07),cyanHair); hLong.position.set(0,-0.52,-0.21); head.add(hLong);
+          var hSideGeo=new THREE.BoxGeometry(0.07,0.8,0.3);
+          var hSL=new THREE.Mesh(hSideGeo,cyanHair); hSL.position.set(-0.19,-0.3,0.01); head.add(hSL);
+          var hSR=new THREE.Mesh(hSideGeo,cyanHair); hSR.position.set(0.19,-0.3,0.01); head.add(hSR);
+          /* the long straight fall down her back, past her shoulders to
+             mid-back over the bomber: this is what the room, and the
+             camera behind her, actually sees */
+          var hLong=new THREE.Mesh(new THREE.BoxGeometry(0.46,1.2,0.09),cyanHair); hLong.position.set(0,-0.6,-0.24); head.add(hLong);
+          var hShine=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.12,0.02),new THREE.MeshBasicMaterial({color:0x9df6ff}));
+          hShine.position.set(-0.1,-0.58,-0.29); head.add(hShine);
         } else {
           var hairMat=new THREE.MeshStandardMaterial({color:o.hairColor||0x17110c,roughness:0.75,metalness:0.05});
           var cap=new THREE.Mesh(new THREE.SphereGeometry(0.196,18,12),hairMat); cap.position.set(0,0.06,-0.022); cap.scale.set(1,0.9,1); head.add(cap);
@@ -2034,14 +2074,14 @@ window.EmberSim=(function(){
       /* NEURO: raised command platform, wide desk, three screens, red ring.
          She sits on the room side of her screens, back to everyone, facing
          the monitors: long cyan hair down the back of her black bomber. */
-      var neuroPlat=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.5,6.0),darkSteel); neuroPlat.position.set(0,0.25,-2.9); world.add(neuroPlat);
+      var neuroPlat=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.5,6.0),darkSteel); neuroPlat.position.set(0,0.25,-2.0); world.add(neuroPlat);
       var neuroRingMat=new THREE.MeshStandardMaterial({color:0x330d08,emissive:0xff2a1e,emissiveIntensity:1.6,roughness:0.4,metalness:0.3});
       var neuroRing=new THREE.Mesh(new THREE.TorusGeometry(2.9,0.05,10,64),neuroRingMat);
-      neuroRing.rotation.x=Math.PI/2; neuroRing.position.set(0,0.53,-2.9); world.add(neuroRing);
-      var neuro=makeTerminal({x:0,z:-2.3,baseY:0.5,w:3.3,screens:3,accent:0xffb02e,hue:'#ff2a1e',title:'NEURO CMD',
-        label:'NEURO · COMMAND',css:'#ff8d84',labelY:3.25,scale:1.4,avY:0.34,avZ:0.72,avRotY:Math.PI,
+      neuroRing.rotation.x=Math.PI/2; neuroRing.position.set(0,0.53,-2.0); world.add(neuroRing);
+      var neuro=makeTerminal({x:0,z:-1.4,baseY:0.5,w:3.6,screens:3,accent:0xff2a1e,hue:'#ff2a1e',title:'NEURO CMD',
+        label:'NEURO · COMMAND',css:'#ff8d84',labelY:3.95,scale:1.8,avY:0.34,avZ:0.72,avRotY:Math.PI,
         avatar:{uniform:0x0b0d12,accent:0xffb02e,headMat:skinMat,neuroCyanHair:true}});
-      neuro.point.set(0,3.55,-2.9);
+      neuro.point.set(0,3.9,-2.0);
 
       /* the packet: NEURO -> worker -> W-05 -> back to NEURO */
       var pkt=new THREE.Mesh(new THREE.OctahedronGeometry(0.16),new THREE.MeshBasicMaterial({color:0x9be9ff}));
@@ -2096,6 +2136,7 @@ window.EmberSim=(function(){
         neuro.lampMat.emissiveIntensity=1.1+neuroPulse*1.8;
         neuroRingMat.emissiveIntensity=1.6+neuroPulse*2.2;
         neuroRing.scale.setScalar(1+neuroPulse*0.05);
+        if(holo){ holo.rotation.y=t*0.18; holo.position.y=5.15+Math.sin(t*0.7)*0.07; }
         if(anim.active){
           var k=(t-anim.start)/Math.max(anim.dur,0.01); if(k>=1){ k=1; anim.active=false; if(anim.mode==='shrink') pkt.visible=false; }
           pkt.position.lerpVectors(anim.from,anim.to,k);
