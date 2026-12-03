@@ -131,25 +131,41 @@ section+section{border-top:1px solid rgba(35,44,64,.55)}
 .worker.cy::before{background:linear-gradient(90deg,var(--cyan),transparent 70%)}
 @media(hover:hover){.worker:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:0 30px 44px rgba(0,0,0,.6),0 0 0 1px rgba(34,216,242,.25),inset 0 1px 0 rgba(255,255,255,.09)}}
 .worker .num{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:var(--muted)}
-/* worker avatars: shaded 3D-style busts, one figure per worker, no flat icons */
+/* worker agents: PEOPLE busts, one person per agent, no robots, no visors */
 .avatar{position:relative;width:66px;height:78px;margin:14px 0 12px;flex:none}
-.avatar .a-hair{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:22px;border-radius:50% 50% 42% 42%/72% 72% 30% 30%;background:linear-gradient(180deg,#2b3648,#101623);box-shadow:inset 3px 4px 7px rgba(150,190,235,.28),inset -4px -3px 7px rgba(0,0,0,.6);z-index:2}
-.avatar .a-head{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:33px;height:38px;border-radius:46% 46% 50% 50%/54% 54% 46% 46%;background:linear-gradient(155deg,#4a5a78,#232f47 62%,#141b2b);border:1px solid rgba(120,150,195,.35);box-shadow:inset -7px -7px 12px rgba(0,0,0,.55),inset 5px 6px 10px rgba(150,190,235,.22),0 8px 14px rgba(0,0,0,.5);z-index:1}
-.avatar .a-visor{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:25px;height:8px;border-radius:5px;background:linear-gradient(180deg,var(--cyan-hot),#1499b8);box-shadow:0 0 11px rgba(34,216,242,.95),inset 0 1px 0 rgba(255,255,255,.6)}
-.avatar .a-neck{position:absolute;left:50%;top:42px;transform:translateX(-50%);width:12px;height:8px;background:#141b2b;border-radius:0 0 4px 4px}
-.avatar .a-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:60px;height:32px;clip-path:polygon(28% 0,72% 0,100% 38%,100% 100%,0 100%,0 38%);background:linear-gradient(180deg,#2c3a56,#131b2d 75%);box-shadow:inset 0 0 16px rgba(0,0,0,.5)}
-.avatar .a-body::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:12px;background:linear-gradient(180deg,#0a0f18,#1c2942);clip-path:polygon(0 0,100% 0,50% 100%)}
-.avatar .a-core{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--cyan-hot);box-shadow:0 0 10px rgba(34,216,242,.95)}
-.avatar .a-ant{position:absolute;left:calc(50% + 13px);top:-7px;width:2px;height:15px;background:#5a6c8c;border-radius:2px}
-.avatar .a-ant::after{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--cyan-hot);box-shadow:0 0 8px rgba(34,216,242,.9)}
-.avatar .a-set{position:absolute;top:9px;width:6px;height:16px;border:2px solid #5a6c8c;border-radius:4px;z-index:3}
-.avatar .a-set.l{left:2px;border-right:0}.avatar .a-set.r{right:2px;border-left:0}
-.avatar.amber .a-visor{background:linear-gradient(180deg,#ffd27a,#e8930c);box-shadow:0 0 11px rgba(255,176,46,.95),inset 0 1px 0 rgba(255,255,255,.6)}
-.avatar.amber .a-core{background:var(--amber);box-shadow:0 0 10px rgba(255,176,46,.95)}
-.avatar.amber .a-ant::after{background:var(--amber);box-shadow:0 0 8px rgba(255,176,46,.9)}
-.worker.rd .avatar .a-visor{background:linear-gradient(180deg,#ff9a8d,#d81f10);box-shadow:0 0 11px rgba(255,42,30,.95),inset 0 1px 0 rgba(255,255,255,.55)}
-.worker.rd .avatar .a-core{background:var(--red-hot);box-shadow:0 0 10px rgba(255,42,30,.95)}
-.worker.rd .avatar .a-body{background:linear-gradient(180deg,#4a2320,#1d0f0d 75%)}
+.avatar .a-hair{position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:20px;border-radius:50% 50% 42% 42%/78% 78% 26% 26%;background:linear-gradient(180deg,#241610,#0d0805);box-shadow:inset 3px 4px 7px rgba(220,170,120,.28),inset -4px -3px 7px rgba(0,0,0,.6);z-index:3}
+.avatar .a-head{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:33px;height:38px;border-radius:46% 46% 50% 50%/54% 54% 46% 46%;background:linear-gradient(155deg,#e0aa7e,#b97e52 62%,#8a5a33);border:1px solid rgba(255,205,160,.35);box-shadow:inset -6px -6px 11px rgba(90,50,20,.35),inset 5px 6px 10px rgba(255,225,190,.35),0 8px 14px rgba(0,0,0,.5);z-index:1}
+.avatar .a-head::before{content:"";position:absolute;left:8px;top:17px;width:4px;height:5px;border-radius:50%;background:#1c1108;box-shadow:13px 0 0 #1c1108}
+.avatar .a-head::after{content:"";position:absolute;left:50%;top:27px;transform:translateX(-50%);width:10px;height:4px;border-radius:0 0 8px 8px;border-bottom:2px solid rgba(90,45,25,.75)}
+.avatar .a-visor{display:none}
+.avatar .a-neck{position:absolute;left:50%;top:42px;transform:translateX(-50%);width:12px;height:8px;background:#a06a3e;border-radius:0 0 4px 4px;z-index:1}
+.avatar .a-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:60px;height:32px;clip-path:polygon(28% 0,72% 0,100% 38%,100% 100%,0 100%,0 38%);background:linear-gradient(180deg,#33506e,#16263c 75%);box-shadow:inset 0 0 16px rgba(0,0,0,.4);z-index:0}
+.avatar .a-body::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:12px;background:linear-gradient(180deg,#e8d9c4,#c9ae8d);clip-path:polygon(0 0,100% 0,50% 100%)}
+.avatar .a-core{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:10px;height:13px;border-radius:2px;background:#e8eef4;border:1px solid rgba(20,30,45,.5);box-shadow:0 1px 4px rgba(0,0,0,.5);z-index:2}
+.avatar .a-core::after{content:"";position:absolute;left:2px;right:2px;top:3px;height:2px;background:var(--cyan);box-shadow:0 4px 0 rgba(90,110,140,.8)}
+.avatar .a-ant{display:none}
+.avatar .a-set{position:absolute;top:11px;width:7px;height:15px;background:linear-gradient(180deg,#1b2536,#0d1420);border-radius:3px;z-index:4}
+.avatar .a-set.l{left:0}.avatar .a-set.r{right:0}
+/* each agent is a different person: skin, hair, shirt */
+.workers .worker:nth-child(1) .a-head{background:linear-gradient(155deg,#eec39b,#c68863 62%,#9a6a42)}
+.workers .worker:nth-child(1) .a-neck{background:#b97e52}
+.workers .worker:nth-child(1) .a-hair{background:linear-gradient(180deg,#17110c,#070403)}
+.workers .worker:nth-child(2) .a-head{background:linear-gradient(155deg,#b57e52,#8a5a33 62%,#65401f)}
+.workers .worker:nth-child(2) .a-neck{background:#7a4e2a}
+.workers .worker:nth-child(2) .a-hair{background:linear-gradient(180deg,#0c0a0e,#050407);height:26px;border-radius:50% 50% 46% 46%/62% 62% 34% 34%}
+.workers .worker:nth-child(2) .a-body{background:linear-gradient(180deg,#3c4f74,#1a2742 75%)}
+.workers .worker:nth-child(3) .a-head{background:linear-gradient(155deg,#f0cda6,#d29c6c 62%,#a87448)}
+.workers .worker:nth-child(3) .a-neck{background:#c08a58}
+.workers .worker:nth-child(3) .a-hair{background:linear-gradient(180deg,#4a2c14,#241204)}
+.workers .worker:nth-child(3) .a-body{background:linear-gradient(180deg,#2e4a66,#14273c 75%)}
+.workers .worker:nth-child(4) .a-head{background:linear-gradient(155deg,#96683e,#6f4526 62%,#4c2c15)}
+.workers .worker:nth-child(4) .a-neck{background:#5f3a20}
+.workers .worker:nth-child(4) .a-hair{background:linear-gradient(180deg,#0a0a0e,#020204);height:24px}
+.workers .worker:nth-child(4) .a-body{background:linear-gradient(180deg,#7a5a1e,#3d2c0c 75%)}
+.workers .worker:nth-child(5) .a-head{background:linear-gradient(155deg,#dca878,#b57e52 62%,#8a5a33)}
+.workers .worker:nth-child(5) .a-neck{background:#9a6a42}
+.workers .worker:nth-child(5) .a-hair{background:linear-gradient(180deg,#2e2018,#120b06)}
+.worker.rd .avatar .a-body{background:linear-gradient(180deg,#7c241c,#33100c 75%)}
 /* NEURO commander bust: warm skin, black hair, red command jacket */
 .avatar.neuro{width:76px;height:90px;margin:6px 0}
 .avatar.neuro .a-hair{width:46px;height:30px;top:-2px;background:radial-gradient(120% 130% at 32% 22%,#3a3f4d,#0a0a0e 68%);box-shadow:inset 4px 5px 9px rgba(190,200,220,.25),inset -5px -4px 9px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.5)}
@@ -429,11 +445,11 @@ footer strong{color:var(--ink)}
       </figure>
     </div>
     <!-- TERMINAL BANK · NEURO COMMAND · AGENTROPOLIS COMMAND UI -->
-    <section class="neural-cc" id="terminalbank" aria-label="AGENTROPOLIS Terminal Bank in 3D: NEURO, founder and commander, seated at the center command terminal of a bank of six terminals, with the five EMBER54 worker avatars W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY at their own terminals. The active worker's avatar works its terminal as the simulated task cycle runs. Simulated scene.">
+    <section class="neural-cc" id="terminalbank" aria-label="AGENTROPOLIS Terminal Bank in 3D: NEURO, founder and commander, with long straight cyan hair and a black bomber, seated with her back to the room at the center command terminal of a bank of six terminals, facing her three monitors, with the five EMBER54 worker agents shown as people, W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, seated at their own terminals. The active agent works its terminal as the simulated task cycle runs. Simulated scene.">
       <div class="ncc-head">
         <div>
           <div class="ncc-title">Terminal Bank <span>// NEURO Command</span></div>
-          <div class="ncc-sub">AGENTROPOLIS Command UI · <b>NEURO</b> at the center terminal · 5 worker avatars on the bank · ENTITY54 slip required</div>
+          <div class="ncc-sub">AGENTROPOLIS Command UI · <b>NEURO</b> at the center terminal · 5 worker agents, shown as people, on the bank · ENTITY54 slip required</div>
         </div>
         <div class="ncc-meta" aria-hidden="true">
           <span class="ncc-live"><i></i>Live · Simulated</span>
@@ -443,7 +459,7 @@ footer strong{color:var(--ink)}
         </div>
       </div>
       <div class="term-stage" id="termView">
-        <canvas id="glTerm" aria-label="3D Terminal Bank: a curved bank of six glowing terminals. NEURO, shown as her black Doginal dog avatar, sits at the raised center command terminal with three screens; worker avatars W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY sit at the other terminals, working as tasks dispatch, verify and settle. Drag to orbit."></canvas>
+        <canvas id="glTerm" aria-label="3D Terminal Bank: a curved bank of six glowing terminals. NEURO, with long straight cyan hair and a black AGENTROPOLIS bomber, sits with her back to the room at the raised center command terminal, facing her three screens; the five worker agents are people, each a person seated at a terminal, W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, working as tasks dispatch, verify and settle. Drag to orbit."></canvas>
         <div class="gl-labels" id="termLabels" aria-hidden="true"></div>
         <span class="vp-tag"><b>TERM CAM 54</b> · Terminal Bank</span>
         <span class="vp-live">3D · Simulated</span>
@@ -543,10 +559,10 @@ footer strong{color:var(--ink)}
 
   <!-- WORK FLOOR : WATCH THE AGENTS WORK -->
   <section id="workfloor" style="padding-top:6px">
-    <div class="sec-head"><div><div class="kicker">Live Floor · Agent Work, In View</div><h2>Watch the workforce work</h2><p>This is the command floor, modeled on agent-office environments like HERMES 3D: HERMES dispatches from the spire, a task packet flies to one of the four production stations where an Ember worker avatar runs it, then every result passes the APEX54 verification gate, where the W-05 VERIFY avatar stands watch, before PAYRAIL issues the receipt. Packets the gate rejects turn red and die on the floor. No receipt without verification. <strong>Simulated loop</strong>: no live inference runs here.</p></div><span class="badge b-red">Simulated · Not Live Data</span></div>
+    <div class="sec-head"><div><div class="kicker">Live Floor · Agent Work, In View</div><h2>Watch the workforce work</h2><p>This is the command floor, modeled on agent-office environments like HERMES 3D: HERMES dispatches from the spire, a task packet flies to one of the four production stations where an Ember worker agent, shown as a person at the desk, runs it, then every result passes the APEX54 verification gate, where the W-05 VERIFY agent, also a person, stands watch, before PAYRAIL issues the receipt. Packets the gate rejects turn red and die on the floor. No receipt without verification. <strong>Simulated loop</strong>: no live inference runs here.</p></div><span class="badge b-red">Simulated · Not Live Data</span></div>
     <div class="floor-grid">
       <div class="viewport" id="floorView">
-        <canvas id="gl2" aria-label="3D command floor: HERMES dispatch spire, four Ember worker stations with robot operators, the APEX54 verification gate, and the PAYRAIL receipt vault, with task packets moving between them"></canvas>
+        <canvas id="gl2" aria-label="3D command floor: HERMES dispatch spire, four Ember worker stations each staffed by an agent shown as a person seated at the desk, the APEX54 verification gate with the W-05 agent standing watch as a person, and the PAYRAIL receipt vault, with task packets moving between them"></canvas>
         <div class="gl-labels" id="floorLabels" aria-hidden="true"></div>
         <span class="vp-tag"><b>FLOOR CAM 02</b> · Command Floor</span>
         <span class="vp-live">Simulated Loop</span>
@@ -579,15 +595,15 @@ footer strong{color:var(--ink)}
     <div class="sec-head"><div><div class="kicker">01 · The Workforce</div><h2>Five workers. One job: finished work.</h2><p>Each worker is bounded, costed and verified. A worker can perform a task, consume intelligence, produce work and accrue compensation, but compensation releases only after verification.</p></div></div>
     <div class="commander">
       <img class="c-avatar" src="assets/neuro-doginal.png" alt="NEURO's avatar: her black Doginal dog with red eyes, wearing a white shirt, red tie and green collar" width="400" height="400">
-      <div class="c-txt"><h3>NEURO <span>· Founder &amp; Commander</span></h3><p>NEURO sits at the center of the Terminal Bank above and authorizes every dispatch. The five workers below are avatars on her bank: each one works only on a task her desk cleared through ENTITY54, and gets paid only after verification.</p></div>
+      <div class="c-txt"><h3>NEURO <span>· Founder &amp; Commander</span></h3><p>NEURO sits at the center of the Terminal Bank above and authorizes every dispatch. The five workers below are agents on her bank, shown as people: each one works only on a task her desk cleared through ENTITY54, and gets paid only after verification.</p></div>
       <span class="c-tag">On the bank · Command terminal</span>
     </div>
     <div class="workers">
-      <article class="worker cy"><div class="num">W-01 // DOC</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Document Intelligence</h3><p>Extract, classify and summarize documents.</p><div class="st">Avatar on bank</div></article>
-      <article class="worker"><div class="num">W-02 // VIS</div><div class="avatar" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Visual Intelligence</h3><p>Analyze screenshots and images.</p><div class="st">Avatar on bank</div></article>
-      <article class="worker cy"><div class="num">W-03 // CODE</div><div class="avatar" aria-hidden="true"><span class="a-set l"></span><span class="a-set r"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Code Worker</h3><p>Generate and test bounded coding tasks.</p><div class="st">Avatar on bank</div></article>
-      <article class="worker"><div class="num">W-04 // DATA</div><div class="avatar amber" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Data Worker</h3><p>Transform and validate structured data.</p><div class="st">Avatar on bank</div></article>
-      <article class="worker rd"><div class="num">W-05 // VERIFY</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Verification Worker</h3><p>Check outputs against source evidence.</p><div class="st">Avatar at gate</div></article>
+      <article class="worker cy"><div class="num">W-01 // DOC</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Document Intelligence</h3><p>Extract, classify and summarize documents.</p><div class="st">Agent on bank · Person</div></article>
+      <article class="worker"><div class="num">W-02 // VIS</div><div class="avatar" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Visual Intelligence</h3><p>Analyze screenshots and images.</p><div class="st">Agent on bank · Person</div></article>
+      <article class="worker cy"><div class="num">W-03 // CODE</div><div class="avatar" aria-hidden="true"><span class="a-set l"></span><span class="a-set r"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Code Worker</h3><p>Generate and test bounded coding tasks.</p><div class="st">Agent on bank · Person</div></article>
+      <article class="worker"><div class="num">W-04 // DATA</div><div class="avatar amber" aria-hidden="true"><span class="a-ant"></span><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Data Worker</h3><p>Transform and validate structured data.</p><div class="st">Agent on bank · Person</div></article>
+      <article class="worker rd"><div class="num">W-05 // VERIFY</div><div class="avatar" aria-hidden="true"><span class="a-hair"></span><span class="a-head"><span class="a-visor"></span></span><span class="a-neck"></span><span class="a-body"></span><span class="a-core"></span></div><h3>Verification Worker</h3><p>Check outputs against source evidence.</p><div class="st">Agent at gate · Person</div></article>
     </div>
     <p class="note">First working demonstration: <strong>document verification</strong>. EMBER54 was selected over two related concepts, EMBER VERIFY (evidence-based document and claim verification) and EMBER ACADEMY (affordable personalized learning agents). Verification lives inside EMBER54 as Worker 5 and the APEX54 gate.</p>
   </section>
@@ -1084,7 +1100,7 @@ window.EmberSim=(function(){
 </script>
 <script>
 /* ============ WORK FLOOR · the agent office, in 3D ============
-   HERMES spire -> four Ember worker stations with bot operators
+   HERMES spire -> four Ember worker stations, each agent a person at the desk
    -> APEX54 gate -> PAYRAIL vault. One packet per EmberSim task
    flies the route. Lazy-inits when scrolled into view so the
    page load stays light. Simulation only, labeled on the panel. */
@@ -1197,16 +1213,47 @@ window.EmberSim=(function(){
         for(var i=0;i<lines.length;i++){ g.fillStyle=i===0?'#5f7d68':'#b8c9dc'; g.fillText(lines[i],10,46+i*18); }
         var tx=new THREE.CanvasTexture(c); if(THREE.SRGBColorSpace) tx.colorSpace=THREE.SRGBColorSpace; return tx;
       }
-      function makeBot(visorColor){
-        var bot=new THREE.Group();
-        var body=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.21,0.46,12),steel); body.position.y=1.02; bot.add(body);
-        var head=new THREE.Group(); head.position.y=1.4;
-        var skull=new THREE.Mesh(new THREE.SphereGeometry(0.17,18,14),darkSteel); head.add(skull);
-        var visor=new THREE.Mesh(new THREE.BoxGeometry(0.21,0.07,0.06),new THREE.MeshBasicMaterial({color:visorColor}));
-        visor.position.set(0,0.02,0.14); head.add(visor);
-        var ant=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.22,6),steel); ant.position.set(0.1,0.24,0); head.add(ant);
-        var tip=new THREE.Mesh(new THREE.SphereGeometry(0.03,8,8),new THREE.MeshBasicMaterial({color:visorColor})); tip.position.set(0.1,0.36,0); head.add(tip);
-        bot.add(head); bot.userData.head=head; return bot;
+      /* agents are PEOPLE: a person seated at each station desk, a person standing at the gate */
+      var P_SKINS=[0xeec39b,0x8a5a33,0xf0cda6,0x6f4526,0xdca878],
+          P_HAIRS=[0x17110c,0x0c0a0e,0x4a2c14,0x0a0a0e,0x2e2018],
+          P_SHIRTS=[0x2c4a66,0x35486b,0x2e4a66,0x7a5a1e,0x7c241c];
+      function makePerson(idx,standing){
+        var person=new THREE.Group();
+        var skin=new THREE.MeshStandardMaterial({color:P_SKINS[idx%5],roughness:0.65,metalness:0.05});
+        var hairMat=new THREE.MeshStandardMaterial({color:P_HAIRS[idx%5],roughness:0.75,metalness:0.05});
+        var shirt=new THREE.MeshStandardMaterial({color:P_SHIRTS[idx%5],roughness:0.55,metalness:0.2});
+        var pants=new THREE.MeshStandardMaterial({color:0x141a26,roughness:0.7,metalness:0.2});
+        if(standing){
+          var legGeo=new THREE.CylinderGeometry(0.055,0.05,0.78,8);
+          var lL=new THREE.Mesh(legGeo,pants); lL.position.set(-0.09,0.39,0); person.add(lL);
+          var lR=new THREE.Mesh(legGeo,pants); lR.position.set(0.09,0.39,0); person.add(lR);
+        } else {
+          var seat=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.07,0.44),darkSteel); seat.position.set(0,0.52,-0.1); person.add(seat);
+          var chairBack=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.72,0.07),darkSteel); chairBack.position.set(0,0.92,-0.32); person.add(chairBack);
+          var thighGeo=new THREE.BoxGeometry(0.13,0.11,0.42);
+          var tL=new THREE.Mesh(thighGeo,pants); tL.position.set(-0.1,0.5,0.08); person.add(tL);
+          var tR=new THREE.Mesh(thighGeo,pants); tR.position.set(0.1,0.5,0.08); person.add(tR);
+          var shinGeo=new THREE.CylinderGeometry(0.05,0.045,0.48,8);
+          var sL=new THREE.Mesh(shinGeo,pants); sL.position.set(-0.1,0.25,0.26); person.add(sL);
+          var sR=new THREE.Mesh(shinGeo,pants); sR.position.set(0.1,0.25,0.26); person.add(sR);
+        }
+        var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.22,0.52,14),shirt); torso.position.y=1.04; person.add(torso);
+        var shoulders=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.13,0.22),shirt); shoulders.position.y=1.27; person.add(shoulders);
+        var badge=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.1,0.015),new THREE.MeshBasicMaterial({color:0xe8eef4})); badge.position.set(0.1,1.08,0.2); person.add(badge);
+        var armGeo=new THREE.CylinderGeometry(0.045,0.04,0.5,8);
+        var aL=new THREE.Mesh(armGeo,shirt); aL.position.set(-0.27,1.08,0.14); aL.rotation.x=standing?0.25:1.0; aL.rotation.z=0.22; person.add(aL);
+        var aR=new THREE.Mesh(armGeo,shirt); aR.position.set(0.27,1.08,0.14); aR.rotation.x=standing?0.25:1.0; aR.rotation.z=-0.22; person.add(aR);
+        var handGeo=new THREE.SphereGeometry(0.045,8,8);
+        var hL=new THREE.Mesh(handGeo,skin); hL.position.set(-0.3,standing?0.86:0.92,standing?0.08:0.36); person.add(hL);
+        var hR=new THREE.Mesh(handGeo,skin); hR.position.set(0.3,standing?0.86:0.92,standing?0.08:0.36); person.add(hR);
+        var head=new THREE.Group(); head.position.y=1.52;
+        var skull=new THREE.Mesh(new THREE.SphereGeometry(0.165,18,14),skin); skull.scale.y=1.14; head.add(skull);
+        var hair=new THREE.Mesh(new THREE.SphereGeometry(0.172,18,12),hairMat); hair.position.set(0,0.055,-0.025); hair.scale.set(1,0.88,1); head.add(hair);
+        if(idx===1){ var hairBack=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.34,0.06),hairMat); hairBack.position.set(0,-0.12,-0.14); head.add(hairBack); }
+        var eyeGeo=new THREE.SphereGeometry(0.014,6,6), eyeMat=new THREE.MeshBasicMaterial({color:0x1c1108});
+        var eL=new THREE.Mesh(eyeGeo,eyeMat); eL.position.set(-0.055,0.01,0.155); head.add(eL);
+        var eR=new THREE.Mesh(eyeGeo,eyeMat); eR.position.set(0.055,0.01,0.155); head.add(eR);
+        person.add(head); person.userData.head=head; return person;
       }
 
       /* HERMES spire */
@@ -1229,7 +1276,7 @@ window.EmberSim=(function(){
         var stand=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.55,0.09),steel); stand.position.set(0,1.05,-0.36); st.add(stand);
         var lampMat=new THREE.MeshStandardMaterial({color:0x0a141c,emissive:0x22d8f2,emissiveIntensity:0.7,roughness:0.4,metalness:0.3});
         var lamp=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.06,0.06),lampMat); lamp.position.set(0,0.86,0.5); st.add(lamp);
-        var bot=makeBot(0x5ff0ff); bot.position.set(0,0,-0.78); st.add(bot);
+        var bot=makePerson(s,false); bot.position.set(0,0,-0.78); st.add(bot);
         makeLabel(WN[s].replace(' · ',' '),'#9fd0ff',st,0,2.35,0);
         stations.push({point:new THREE.Vector3(x,1.95,-2.2),lampMat:lampMat,head:bot.userData.head,scrMat:scrMat,active:false});
       }
@@ -1243,8 +1290,8 @@ window.EmberSim=(function(){
       var gateLampMat=new THREE.MeshStandardMaterial({color:0x0a141c,emissive:0x22d8f2,emissiveIntensity:1.4,roughness:0.4,metalness:0.3});
       var gLamp=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.1,0.1),gateLampMat); gLamp.position.set(0,2.32,0.2); gate.add(gLamp);
       makeLabel('APEX54 · GATE','#ff8d84',gate,0,3.0,0);
-      /* W-05 VERIFY avatar stands at the gate: every worker is an avatar */
-      var gateBot=makeBot(0xff2a1e); gateBot.position.set(1.45,0,0.5); gateBot.rotation.y=-0.55; gate.add(gateBot);
+      /* W-05 VERIFY agent, a person, stands watch at the gate */
+      var gateBot=makePerson(4,true); gateBot.position.set(1.45,0,0.5); gateBot.rotation.y=-0.55; gate.add(gateBot);
       var gateHead=gateBot.userData.head;
       makeLabel('W-05 VERIFY','#ff8d84',gate,1.45,2.2,0.5);
       var gatePt=new THREE.Vector3(5.2,1.3,-2.2);
@@ -1301,10 +1348,10 @@ window.EmberSim=(function(){
         if(t-lastR<0.03||!floorVisible) return;
         lastR=t;
         beacon.scale.setScalar(1+Math.sin(t*3)*0.15);
-        gateHead.position.y=1.4+Math.sin(t*1.8+2)*0.016; gateHead.rotation.y=Math.sin(t*0.7)*0.3;
+        gateHead.position.y=1.52+Math.sin(t*1.8+2)*0.016; gateHead.rotation.y=Math.sin(t*0.7)*0.3;
         for(var i=0;i<stations.length;i++){ var stn=stations[i];
-          if(stn.active){ stn.head.position.y=1.4+Math.sin(t*11)*0.035; stn.lampMat.emissiveIntensity=1.6+Math.sin(t*11)*0.9; }
-          else{ stn.head.position.y=1.4+Math.sin(t*1.4+i)*0.012; stn.lampMat.emissiveIntensity=0.7; } }
+          if(stn.active){ stn.head.position.y=1.52+Math.sin(t*11)*0.035; stn.lampMat.emissiveIntensity=1.6+Math.sin(t*11)*0.9; }
+          else{ stn.head.position.y=1.52+Math.sin(t*1.4+i)*0.012; stn.lampMat.emissiveIntensity=0.7; } }
         if(perfT>gateFlashUntil) gateLampMat.emissive.setHex(0x22d8f2);
         vaultPulse*=0.94; vRing.scale.setScalar(1+vaultPulse*0.35); vRingMat.emissiveIntensity=1.2+vaultPulse*1.6;
         if(anim.active){
@@ -1639,10 +1686,11 @@ window.EmberSim=(function(){
 /* ============ TERMINAL BANK · NEURO command, in 3D ============
    AGENTROPOLIS Command UI: a bank of six terminals in 3D. NEURO,
    founder and commander, sits at the raised center command
-   terminal with three screens; the five worker avatars (W-01 DOC,
-   W-02 VIS, W-03 CODE, W-04 DATA, W-05 VERIFY) sit at the bank in
-   front of her. Every worker is an avatar at a terminal, no flat
-   icons. The EmberSim cycle drives the bank: NEURO
+   terminal with three screens, shown as herself: long straight
+   cyan hair, black AGENTROPOLIS bomber and hoodie, seated with
+   her back to the room, facing her monitors. The five worker
+   agents (W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA, W-05 VERIFY)
+   are people seated at the bank in front of her. The EmberSim cycle drives the bank: NEURO
    clears the slip, the packet flies to the active worker, W-05
    checks it at the end of the bank, and the receipt returns to
    NEURO's desk. Lazy-inits in view. Labeled simulation. */
@@ -1889,41 +1937,54 @@ window.EmberSim=(function(){
           scr.position.set(bd[0],bd[1],-7.35); world.add(scr); }
       })();
 
-      /* NEURO's avatar image: her black Doginal dog, loaded once for her command-terminal head */
-      var dogTex=null;
-      try{ dogTex=new THREE.TextureLoader().load('assets/neuro-doginal.png'); dogTex.magFilter=THREE.NearestFilter; if(THREE.SRGBColorSpace) dogTex.colorSpace=THREE.SRGBColorSpace; }catch(e){ dogTex=null; }
-
-      /* one seated avatar: chair, torso, head with visor, arms on the desk */
+      /* one seated PERSON: chair, torso in clothes, skin head with hair, arms on the desk.
+         No robots, no visors, no dog head in this scene: the Doginal dog lives only
+         as NEURO's portrait in the Workers commander banner. NEURO herself is the
+         standard figure used everywhere else: long straight cyan hair, black
+         AGENTROPOLIS bomber and hoodie, back to the room, facing her monitors. */
       function makeAvatar(o){
         var g=new THREE.Group();
-        var uniform=new THREE.MeshStandardMaterial({color:o.uniform,roughness:0.5,metalness:0.5});
+        var uniform=new THREE.MeshStandardMaterial({color:o.uniform,roughness:o.neuroCyanHair?0.62:0.5,metalness:o.neuroCyanHair?0.25:0.4});
         var seat=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.09,0.55),darkSteel); seat.position.set(0,0.58,-0.28); g.add(seat);
         var back=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.88,0.09),darkSteel); back.position.set(0,1.04,-0.55); g.add(back);
         var torso=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.28,0.64,14),uniform); torso.position.y=1.0; g.add(torso);
         var sh=new THREE.Mesh(new THREE.BoxGeometry(0.57,0.15,0.27),uniform); sh.position.y=1.29; g.add(sh);
-        var core=new THREE.Mesh(new THREE.CircleGeometry(0.045,14),new THREE.MeshBasicMaterial({color:o.accent}));
-        core.position.set(0,1.08,0.245); g.add(core);
+        if(o.neuroCyanHair){
+          /* black hoodie hood bunched behind the neck, over the black bomber */
+          var hood=new THREE.Mesh(new THREE.SphereGeometry(0.16,14,10),new THREE.MeshStandardMaterial({color:0x05060a,roughness:0.85,metalness:0.05}));
+          hood.position.set(0,1.34,-0.16); hood.scale.set(1.25,0.62,0.9); g.add(hood);
+          /* bomber back patch, the side the room actually sees */
+          var patch=new THREE.Mesh(new THREE.CircleGeometry(0.075,18),new THREE.MeshBasicMaterial({color:0xff2a1e}));
+          patch.position.set(0,1.1,-0.272); patch.rotation.y=Math.PI; g.add(patch);
+        }
+        var badgeMat=new THREE.MeshBasicMaterial({color:0xe8eef4});
+        var badge=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.1,0.015),badgeMat);
+        badge.position.set(0.11,1.08,0.252); g.add(badge);
         var armGeo=new THREE.CylinderGeometry(0.05,0.045,0.55,8);
         var aL=new THREE.Mesh(armGeo,uniform); aL.position.set(-0.32,1.1,0.2); aL.rotation.x=1.02; aL.rotation.z=0.25; g.add(aL);
         var aR=new THREE.Mesh(armGeo,uniform); aR.position.set(0.32,1.1,0.2); aR.rotation.x=1.02; aR.rotation.z=-0.25; g.add(aR);
+        var handGeo=new THREE.SphereGeometry(0.045,8,8);
+        var hdL=new THREE.Mesh(handGeo,o.headMat); hdL.position.set(-0.36,0.94,0.42); g.add(hdL);
+        var hdR=new THREE.Mesh(handGeo,o.headMat); hdR.position.set(0.36,0.94,0.42); g.add(hdR);
         var head=new THREE.Group(); head.position.y=1.56; g.add(head);
-        var visorMat=new THREE.MeshBasicMaterial({color:o.accent});
-        var skull=null, visor=null;
-        if(o.dogHead && dogTex){
-          var dogSide=new THREE.MeshStandardMaterial({color:0x11141c,roughness:0.6,metalness:0.3});
-          var dogFace=new THREE.MeshBasicMaterial({map:dogTex});
-          var dogHeadMesh=new THREE.Mesh(new THREE.BoxGeometry(0.54,0.54,0.46),[dogSide,dogSide,dogSide,dogSide,dogFace,dogSide]);
-          dogHeadMesh.position.y=0.03; head.add(dogHeadMesh);
+        var skull=new THREE.Mesh(new THREE.SphereGeometry(0.19,20,16),o.headMat); skull.scale.y=1.12; head.add(skull);
+        var eyeGeo=new THREE.SphereGeometry(0.015,6,6), eyeMat=new THREE.MeshBasicMaterial({color:0x1c1108});
+        var eL=new THREE.Mesh(eyeGeo,eyeMat); eL.position.set(-0.06,0.01,0.178); head.add(eL);
+        var eR=new THREE.Mesh(eyeGeo,eyeMat); eR.position.set(0.06,0.01,0.178); head.add(eR);
+        if(o.neuroCyanHair){
+          /* NEURO: long straight cyan hair, the locked look used everywhere else */
+          var cyanHair=new THREE.MeshStandardMaterial({color:0x18c8e8,roughness:0.38,metalness:0.15,emissive:0x063a46,emissiveIntensity:0.9});
+          var hTop=new THREE.Mesh(new THREE.SphereGeometry(0.202,18,14),cyanHair); hTop.position.set(0,0.07,-0.02); hTop.scale.set(1,0.94,1); head.add(hTop);
+          var hFringe=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.09,0.05),cyanHair); hFringe.position.set(0,0.13,0.155); head.add(hFringe);
+          var hSideGeo=new THREE.BoxGeometry(0.055,0.62,0.3);
+          var hSL=new THREE.Mesh(hSideGeo,cyanHair); hSL.position.set(-0.185,-0.24,0.01); head.add(hSL);
+          var hSR=new THREE.Mesh(hSideGeo,cyanHair); hSR.position.set(0.185,-0.24,0.01); head.add(hSR);
+          /* the long straight fall down her back: what the room sees */
+          var hLong=new THREE.Mesh(new THREE.BoxGeometry(0.35,1.02,0.07),cyanHair); hLong.position.set(0,-0.52,-0.21); head.add(hLong);
         } else {
-          skull=new THREE.Mesh(new THREE.SphereGeometry(0.19,20,16),o.headMat); skull.scale.y=1.12; head.add(skull);
-          visor=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.065,0.05),visorMat); visor.position.set(0,0.02,0.165); head.add(visor);
-        }
-        if(o.hair){
-          var hairMat=new THREE.MeshStandardMaterial({color:0x18b7d8,roughness:0.42,metalness:0.2,emissive:0x07333f,emissiveIntensity:0.8});
-          var hTop=new THREE.Mesh(new THREE.SphereGeometry(0.205,18,14),hairMat); hTop.position.set(0,0.075,-0.028); hTop.scale.set(1,0.92,1); head.add(hTop);
-          var hBack=new THREE.Mesh(new THREE.SphereGeometry(0.19,16,12),hairMat); hBack.position.set(0,-0.03,-0.085); head.add(hBack);
-          var hLong=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.82,0.07),hairMat); hLong.position.set(0,-0.42,-0.27); head.add(hLong);
-          if(visor) visor.position.z=0.175;
+          var hairMat=new THREE.MeshStandardMaterial({color:o.hairColor||0x17110c,roughness:0.75,metalness:0.05});
+          var cap=new THREE.Mesh(new THREE.SphereGeometry(0.196,18,12),hairMat); cap.position.set(0,0.06,-0.022); cap.scale.set(1,0.9,1); head.add(cap);
+          if(o.longHair){ var backHair=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.36,0.06),hairMat); backHair.position.set(0,-0.16,-0.16); head.add(backHair); }
         }
         if(o.headset){
           var band=new THREE.Mesh(new THREE.TorusGeometry(0.205,0.016,8,28),darkSteel); band.rotation.y=Math.PI/2; head.add(band);
@@ -1931,11 +1992,7 @@ window.EmberSim=(function(){
           var cL=new THREE.Mesh(cupGeo,darkSteel); cL.rotation.z=Math.PI/2; cL.position.set(-0.195,0,0); head.add(cL);
           var cR=new THREE.Mesh(cupGeo,darkSteel); cR.rotation.z=Math.PI/2; cR.position.set(0.195,0,0); head.add(cR);
         }
-        if(o.antenna){
-          var ant=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.24,6),steel); ant.position.set(0.11,0.3,0); head.add(ant);
-          var tip=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8),new THREE.MeshBasicMaterial({color:o.accent})); tip.position.set(0.11,0.43,0); head.add(tip);
-        }
-        g.userData.head=head; g.userData.visorMat=visorMat;
+        g.userData.head=head; g.userData.visorMat=badgeMat; g.userData.badgeMat=badgeMat;
         return g;
       }
 
@@ -1956,30 +2013,34 @@ window.EmberSim=(function(){
           scr.position.set(off,1.44,-0.3); scr.rotation.x=-0.2; if(screens>1) scr.rotation.y=-off*0.16; st.add(scr);
           var stand=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.5,0.08),steel); stand.position.set(off,1.06,-0.34); st.add(stand);
         }
-        var av=makeAvatar(o.avatar); av.position.set(0,o.avY||0.3,-0.88); if(o.scale) av.scale.setScalar(o.scale); st.add(av);
+        var av=makeAvatar(o.avatar); av.position.set(0,o.avY||0.3,(o.avZ!==undefined?o.avZ:-0.88)); if(o.avRotY) av.rotation.y=o.avRotY; if(o.scale) av.scale.setScalar(o.scale); st.add(av);
         makeLabel(o.label,o.css,st,0,o.labelY||2.25,-0.7);
         return {point:new THREE.Vector3(o.x,(o.baseY||0)+2.05,o.z-0.5),head:av.userData.head,visorMat:av.userData.visorMat,lampMat:lampMat,active:false,gateFlash:0};
       }
 
-      var helmetMat=new THREE.MeshStandardMaterial({color:0x232f47,roughness:0.35,metalness:0.75});
-      var skinMat=new THREE.MeshStandardMaterial({color:0x8a5a33,roughness:0.62,metalness:0.05});
+      var skinMat=new THREE.MeshStandardMaterial({color:0xa06a44,roughness:0.62,metalness:0.05});
+      var SKIN_COLS=[0xeec39b,0x8a5a33,0xf0cda6,0x6f4526,0xdca878],
+          HAIR_COLS=[0x17110c,0x0c0a0e,0x4a2c14,0x0a0a0e,0x2e2018];
+      var skinMats=SKIN_COLS.map(function(c){ return new THREE.MeshStandardMaterial({color:c,roughness:0.62,metalness:0.05}); });
       var ACC=[0x22d8f2,0x22d8f2,0x5ff0ff,0xffb02e,0xff2a1e], HUE=['#22d8f2','#22d8f2','#5ff0ff','#ffb02e','#ff2a1e'],
           UNIF=[0x2c4a66,0x2c4a66,0x35486b,0x5c4517,0x571d16], TITLES=['W-01 DOC','W-02 VIS','W-03 CODE','W-04 DATA','W-05 VERIFY'];
       var workers=[], xs=[-6.8,-3.4,0,3.4,6.8];
       for(var s=0;s<5;s++){
         workers.push(makeTerminal({x:xs[s],z:1.5-Math.abs(xs[s])*0.07,rot:-xs[s]*0.04,w:1.8,screens:1,
           accent:ACC[s],hue:HUE[s],title:TITLES[s],label:WNAMES[s].replace(' · ',' '),css:'#9fd0ff',
-          avatar:{uniform:UNIF[s],accent:ACC[s],headMat:helmetMat,antenna:(s===1||s===3),headset:(s===2)}}));
+          avatar:{uniform:UNIF[s],accent:ACC[s],headMat:skinMats[s],hairColor:HAIR_COLS[s],longHair:(s===1),headset:(s===2)}}));
       }
 
-      /* NEURO: raised command platform, wide desk, three screens, red ring */
+      /* NEURO: raised command platform, wide desk, three screens, red ring.
+         She sits on the room side of her screens, back to everyone, facing
+         the monitors: long cyan hair down the back of her black bomber. */
       var neuroPlat=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.5,6.0),darkSteel); neuroPlat.position.set(0,0.25,-2.9); world.add(neuroPlat);
       var neuroRingMat=new THREE.MeshStandardMaterial({color:0x330d08,emissive:0xff2a1e,emissiveIntensity:1.6,roughness:0.4,metalness:0.3});
       var neuroRing=new THREE.Mesh(new THREE.TorusGeometry(2.9,0.05,10,64),neuroRingMat);
       neuroRing.rotation.x=Math.PI/2; neuroRing.position.set(0,0.53,-2.9); world.add(neuroRing);
       var neuro=makeTerminal({x:0,z:-2.3,baseY:0.5,w:3.3,screens:3,accent:0xffb02e,hue:'#ff2a1e',title:'NEURO CMD',
-        label:'NEURO · COMMAND',css:'#ff8d84',labelY:3.25,scale:1.4,avY:0.34,
-        avatar:{uniform:0x171a21,accent:0xffb02e,headMat:skinMat,dogHead:true}});
+        label:'NEURO · COMMAND',css:'#ff8d84',labelY:3.25,scale:1.4,avY:0.34,avZ:0.72,avRotY:Math.PI,
+        avatar:{uniform:0x0b0d12,accent:0xffb02e,headMat:skinMat,neuroCyanHair:true}});
       neuro.point.set(0,3.55,-2.9);
 
       /* the packet: NEURO -> worker -> W-05 -> back to NEURO */
