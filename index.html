@@ -193,6 +193,38 @@ ol.steps{padding-left:20px;color:var(--chrome)}ol.steps li{margin:8px 0}
 .cta::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--red))}
 .cta p{color:#aeb9c9}
 .cta code{background:#05070c;border:1px solid var(--line2);color:var(--cyan-hot);padding:3px 7px;font-family:"IBM Plex Mono",monospace;font-size:.84rem}
+/* ---------- NEURAL COMMAND CENTER (desktop hero) ---------- */
+.neural-cc{position:relative;z-index:2;margin-top:28px;background:linear-gradient(165deg,rgba(16,22,35,.94),rgba(5,7,12,.96) 62%);border:1px solid var(--line2);clip-path:var(--chamfer);box-shadow:0 26px 52px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 34px rgba(0,0,0,.65);overflow:hidden}
+.neural-cc::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,var(--cyan),rgba(34,216,242,.15) 55%,var(--red));box-shadow:0 0 12px rgba(34,216,242,.55);opacity:.9}
+.ncc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:16px 18px 10px}
+.ncc-title{font-family:"Big Shoulders Display",Archivo,sans-serif;font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1}
+.ncc-title span{color:var(--cyan-hot);text-shadow:0 0 16px rgba(34,216,242,.45)}
+.ncc-sub{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.ncc-sub b{color:var(--cyan-hot)}
+.ncc-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ncc-live{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffb3ab;background:rgba(255,42,30,.09);border:1px solid var(--red-deep);padding:7px 10px;clip-path:var(--chamfer-sm)}
+.ncc-live i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 9px var(--red);animation:nccBlink 1.6s ease-in-out infinite}
+@keyframes nccBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.ncc-stat{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#05070c;border:1px solid var(--line);padding:7px 10px;clip-path:var(--chamfer-sm)}
+.ncc-stat b{color:var(--cyan-hot)}
+.ncc-stat b.am{color:var(--amber)} .ncc-stat b.gn{color:var(--green)}
+.ncc-stage{position:relative;margin:2px 14px 0;background:radial-gradient(90% 120% at 50% 0%,#0a1220 0%,#04060b 68%);border:1px solid var(--line);overflow:hidden}
+.ncc-stage canvas{display:block;width:100%;height:352px}
+@media(max-width:640px){.ncc-stage canvas{height:460px}}
+.ncc-status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 18px 4px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.04em;color:var(--chrome)}
+.ncc-status .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none;animation:nccBlink 1.6s ease-in-out infinite}
+.ncc-status b{color:#fff}
+.ncc-status .dim{color:var(--muted2)}
+.ncc-chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;padding:10px 18px 16px}
+.ncc-step{flex:1 1 118px;display:flex;flex-direction:column;gap:2px;background:#05070c;border:1px solid var(--line);clip-path:var(--chamfer-sm);padding:9px 11px;transition:border-color .3s,background .3s,box-shadow .3s}
+.ncc-step small{font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:700}
+.ncc-step strong{font-family:Archivo,sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--chrome);line-height:1.15}
+.ncc-step.on{border-color:var(--cyan);background:rgba(34,216,242,.10);box-shadow:0 0 0 1px rgba(34,216,242,.35),0 0 18px rgba(34,216,242,.16)}
+.ncc-step.on strong{color:#fff}.ncc-step.on small{color:var(--cyan-hot)}
+.ncc-step.done{border-color:rgba(61,220,132,.4)} .ncc-step.done small{color:var(--green)}
+.ncc-arrow{align-self:center;color:var(--red-hot);font-weight:800;font-size:.85rem;text-shadow:0 0 8px rgba(255,42,30,.6)}
+@media(max-width:760px){.ncc-arrow{display:none}.ncc-step{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){.ncc-live i,.ncc-status .pulse-dot{animation:none}}
 /* ember core telemetry */
 .core-hud{position:relative;z-index:2;display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:24px;background:rgba(5,7,12,.82);border:1px solid var(--line2);clip-path:var(--chamfer);box-shadow:0 18px 36px rgba(0,0,0,.5),inset 0 0 24px rgba(0,0,0,.6)}
 .core-hud .cell{padding:11px 16px;border-right:1px solid var(--line);flex:1 1 auto;min-width:118px}
@@ -250,7 +282,7 @@ ol.steps{padding-left:20px;color:var(--chrome)}ol.steps li{margin:8px 0}
 .hero.mode2d .gl-labels{display:none}
 .flatgrid{position:absolute;inset:0;z-index:4;overflow:auto;padding:158px 22px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-content:start;background:radial-gradient(120% 90% at 50% 0%,#0d1218 0%,var(--void) 70%)}
 @media(max-width:640px){.flatgrid{padding-top:196px}}
-.hero.mode2d .hero-grid,.hero.mode2d .core-hud,.hero.mode2d .perfbar,.hero.mode2d .hero-hud,.hero.mode2d .district-tag,.hero.mode2d .gl-labels{display:none}
+.hero.mode2d .hero-grid,.hero.mode2d .core-hud,.hero.mode2d .neural-cc,.hero.mode2d .perfbar,.hero.mode2d .hero-hud,.hero.mode2d .district-tag,.hero.mode2d .gl-labels{display:none}
 .hero.mode2d .hero-in{z-index:6}
 .hero.mode2d{min-height:84vh}
 .badge.wrap{white-space:normal;line-height:1.5;text-align:left}
@@ -373,6 +405,34 @@ footer strong{color:var(--ink)}
         <figcaption>EMBER54 — Muse Ember · HERMES · MATH54 · APEX54 · PAYRAIL. Five workers, one governed pipeline.</figcaption>
       </figure>
     </div>
+    <!-- NEURAL COMMAND CENTER · AGENTROPOLIS -->
+    <section class="neural-cc" aria-label="AGENTROPOLIS neural command center: live neural network of the EMBER54 workforce, ENTITY54 identity and PAYRAIL settlement, from submission to receipt. Simulated animation.">
+      <div class="ncc-head">
+        <div>
+          <div class="ncc-title">AGENTROPOLIS <span>// Neural Command Center</span></div>
+          <div class="ncc-sub">Neural mesh for the EMBER54 workforce · <b>5 workers</b> · ENTITY54 identity · PAYRAIL settlement</div>
+        </div>
+        <div class="ncc-meta" aria-hidden="true">
+          <span class="ncc-live"><i></i>Live · Simulated</span>
+          <span class="ncc-stat">Packets <b id="nccPackets">0</b></span>
+          <span class="ncc-stat">Active <b id="nccActive">SUBMISSION</b></span>
+          <span class="ncc-stat">Settled <b class="am" id="nccSettled">$0.000000</b></span>
+        </div>
+      </div>
+      <div class="ncc-stage">
+        <canvas id="nccCanvas" aria-label="Animated neural network: a task enters at Submission, passes ENTITY54 identity, is dispatched by HERMES to the five workers W-01 DOC, W-02 VIS, W-03 CODE, W-04 DATA and W-05 VERIFY, clears the APEX54 gate, settles through PAYRAIL and seals as a Receipt. Pulses of light travel along the connections."></canvas>
+      </div>
+      <div class="ncc-status" aria-live="polite"><span class="pulse-dot" aria-hidden="true"></span><span id="nccStatus"><b>SUBMISSION</b> · Task received, entering the mesh.</span><span class="dim" id="nccStatusSub">Chain: submission to receipt, every hop lit as it fires.</span></div>
+      <div class="ncc-chain" id="nccChain" aria-label="Chain from submission to receipt">
+        <div class="ncc-step" data-step="0"><small>01 · Input</small><strong>Submission</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="1"><small>02 · Identity</small><strong>ENTITY54</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="2"><small>03 · Dispatch</small><strong>HERMES</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="3"><small>04 · Execute</small><strong>Workers W-01–W-05</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="4"><small>05 · Verify</small><strong>APEX54 Gate</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="5"><small>06 · Settle</small><strong>PAYRAIL</strong></div><span class="ncc-arrow" aria-hidden="true">→</span>
+        <div class="ncc-step" data-step="6"><small>07 · Proof</small><strong>Receipt</strong></div>
+      </div>
+    </section>
     <div class="core-hud" aria-label="Ember Core telemetry, simulated">
       <div class="cell"><label>Ember Core · Orb</label><strong class="rd" id="coreState">STANDBY</strong></div>
       <div class="cell"><label>Tasks completed</label><strong id="coreTasks">0</strong></div>
@@ -541,12 +601,12 @@ footer strong{color:var(--ink)}
 
   <!-- P0 -->
   <section id="prototype">
-    <div class="sec-head"><div><div class="kicker">05 · P0 Prototype — Built &amp; Independently Reproduced</div><h2>EMBER54 v0.1: verified, one defect named</h2><p>Offline benchmark on synthetic data. No live API calls, no real payments, no GitHub commits from the prototype run. VERITY unzipped the P0, ran it independently, and reproduced the results.</p></div><span class="badge b-ok">Verdict: Reproduced · Pass</span></div>
+    <div class="sec-head"><div><div class="kicker">05 · P0 Prototype — Built &amp; Independently Reproduced</div><h2>EMBER54 v0.1: verified, control working</h2><p>Offline benchmark on synthetic data. No live API calls, no real payments, no GitHub commits from the prototype run. VERITY unzipped the P0, ran it independently, and reproduced the results.</p></div><span class="badge b-ok">Verdict: Reproduced · Pass</span></div>
     <div class="stats" style="padding:0">
       <div class="stat"><label>Unit tests passed</label><strong class="cy">11 / 11</strong><p>All green on independent run.</p></div>
       <div class="stat redline"><label>Actual expenditure</label><strong>$0.00</strong><p>Offline simulation. No network, no API.</p></div>
       <div class="stat"><label>Simulated workers</label><strong>3</strong><p>In the P0 benchmark run.</p></div>
-      <div class="stat"><label>Tasks verified</label><strong class="cy">11 / 12</strong><p>Task 11 fails on purpose: mismatched reference.</p></div>
+      <div class="stat"><label>Tasks verified</label><strong class="cy">11 / 12</strong><p>Task 11 rejected on purpose: output 111 did not match reference 999. The control worked.</p></div>
     </div>
     <div class="ledger">
       <div class="stat"><label>Inference costs (simulated)</label><strong style="font-size:1.35rem" class="mono">$0.002160</strong></div>
@@ -1536,6 +1596,176 @@ window.EmberSim=(function(){
       }
       frame();
     }catch(err){ if(errBox){ errBox.textContent='MESH CITY OFFLINE · '+err.message; errBox.style.display='block'; } }
+  }
+})();
+</script>
+<script>
+/* ============ NEURAL COMMAND CENTER · 2D neural mesh ============
+   Canvas 2D (no WebGL, no dependency on three.js). A layered
+   neural graph: SUBMISSION -> ENTITY54 -> HERMES -> five workers
+   -> APEX54 GATE -> PAYRAIL -> RECEIPT, plus faint mesh links
+   between workers. Light pulses travel the edges; nodes breathe
+   and flare in sequence so the whole chain from submission to
+   receipt fires hop by hop. Simulated animation, labeled as such. */
+(function(){
+  var canvas=document.getElementById('nccCanvas');
+  if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext('2d');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var statusEl=document.getElementById('nccStatus'), activeEl=document.getElementById('nccActive'),
+      packetsEl=document.getElementById('nccPackets'), settledEl=document.getElementById('nccSettled');
+  var stepsEls=document.querySelectorAll('#nccChain .ncc-step');
+
+  var CY='#22d8f2', CYH='#5ff0ff', RD='#ff4a2d', AM='#ffb02e', GN='#3ddc84', WH='#eef2f8';
+  /* nx,ny are fractions of the stage. layout: 'wide' | 'tall' (narrow screens stack the mesh) */
+  var NODES=[
+    {id:'submit', label:'SUBMISSION', sub:'TASK IN', glyph:'\u2192', color:CY,  wide:[0.065,0.50], tall:[0.50,0.05], step:0},
+    {id:'entity', label:'ENTITY54', sub:'IDENTITY', glyph:'ID', color:CY, wide:[0.185,0.50], tall:[0.50,0.165], step:1},
+    {id:'hermes', label:'HERMES', sub:'DISPATCH', glyph:'H', color:CYH, wide:[0.315,0.50], tall:[0.50,0.28], step:2, big:true},
+    {id:'w01', label:'W-01 DOC', sub:'DOCUMENTS', glyph:'\u25AD', color:CY, wide:[0.515,0.12], tall:[0.14,0.435], step:3},
+    {id:'w02', label:'W-02 VIS', sub:'VISION', glyph:'\u25CE', color:CY, wide:[0.515,0.31], tall:[0.32,0.435], step:3},
+    {id:'w03', label:'W-03 CODE', sub:'CODE', glyph:'</>', color:CYH, wide:[0.515,0.50], tall:[0.50,0.435], step:3},
+    {id:'w04', label:'W-04 DATA', sub:'DATA', glyph:'\u2261', color:CY, wide:[0.515,0.69], tall:[0.68,0.435], step:3},
+    {id:'w05', label:'W-05 VERIFY', sub:'VERIFY', glyph:'\u2713', color:RD, wide:[0.515,0.88], tall:[0.86,0.435], step:3},
+    {id:'gate', label:'APEX54', sub:'GATE', glyph:'\u25C6', color:RD, wide:[0.695,0.50], tall:[0.50,0.575], step:4},
+    {id:'payrail', label:'PAYRAIL', sub:'SETTLE', glyph:'$', color:AM, wide:[0.83,0.50], tall:[0.50,0.715], step:5},
+    {id:'receipt', label:'RECEIPT', sub:'SEALED', glyph:'\u2B21', color:GN, wide:[0.935,0.50], tall:[0.50,0.875], step:6}
+  ];
+  var byId={}; NODES.forEach(function(n){ byId[n.id]=n; });
+  var EDGES=[
+    ['submit','entity',1],['entity','hermes',1],['hermes','w01',1],['hermes','w02',1],['hermes','w03',1],['hermes','w04',1],['hermes','w05',1],
+    ['w01','gate',1],['w02','gate',1],['w03','gate',1],['w04','gate',1],['w05','gate',1],
+    ['gate','payrail',1],['payrail','receipt',1],
+    ['w01','w02',0],['w02','w03',0],['w03','w04',0],['w04','w05',0],['entity','w03',0],['hermes','gate',0]
+  ];
+  var STEP_INFO=[
+    {name:'SUBMISSION', text:'Task received, entering the mesh.'},
+    {name:'ENTITY54', text:'Identity checked. Worker authority verified before any work runs.'},
+    {name:'HERMES', text:'Dispatching. The task is split and routed to the workforce.'},
+    {name:'WORKERS', text:'Executing in parallel lanes.'},
+    {name:'APEX54 GATE', text:'Verification gate. Output checked against source evidence.'},
+    {name:'PAYRAIL', text:'Settling. Compensation accrues in nano-dollars, released on proof.'},
+    {name:'RECEIPT', text:'Receipt sealed and hash-linked. Chain complete, restarting.'}
+  ];
+  var WORKER_MSGS=['W-01 DOC extracting the document.','W-02 VIS reading the image.','W-03 CODE running the bounded task.','W-04 DATA validating the rows.','W-05 VERIFY checking output against evidence.'];
+  var W=0,H=0,DPR=1, mode='wide';
+  function resize(){
+    var r=canvas.getBoundingClientRect(); if(!r.width) return;
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    W=r.width; H=r.height; mode=(W<640)?'tall':'wide';
+    canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize(); window.addEventListener('resize',function(){ resize(); if(reduced) draw(0); });
+  function pos(n){ var p=(mode==='tall')?n.tall:n.wide; return {x:p[0]*W, y:p[1]*H}; }
+  function nodeR(n){ var base=(mode==='tall')?15:19; if(n.big) base+=6; return base*(W<420?0.82:1); }
+
+  /* faint background neurons for depth */
+  var bg=[]; for(var i=0;i<26;i++){ bg.push({x:((i*37.7)%97)/100, y:((i*53.3)%93)/100, p:i*1.37}); }
+
+  var step=0, stepStart=performance.now(), workerIdx=0, packets=0, settledNano=0;
+  var STEP_MS=1900;
+  var pulses=[]; /* {a,b,t,speed,color} */
+  function spawnPulse(){
+    var main=EDGES.filter(function(e){return e[2]===1;});
+    var e=main[Math.floor(Math.random()*main.length)];
+    var a=byId[e[0]], b=byId[e[1]];
+    var col=(step===a.step||step===b.step)?b.color:CY;
+    pulses.push({a:a,b:b,t:0,speed:0.55+Math.random()*0.7,color:col});
+    if(pulses.length>42) pulses.splice(0,pulses.length-42);
+  }
+  function setStep(s, now){
+    step=s; stepStart=now;
+    if(s===3){ workerIdx=(workerIdx+1)%5; }
+    if(s===0){ packets++; if(packetsEl) packetsEl.textContent=String(packets); }
+    if(s===6){ settledNano+=2710; if(settledEl) settledEl.textContent='$'+(settledNano/1000000000).toFixed(6); }
+    var info=STEP_INFO[s];
+    var txt=(s===3)?WORKER_MSGS[workerIdx]:info.text;
+    var nm=(s===3)?(['W-01 DOC','W-02 VIS','W-03 CODE','W-04 DATA','W-05 VERIFY'][workerIdx]):info.name;
+    if(statusEl) statusEl.innerHTML='<b>'+nm+'</b> \u00B7 '+txt;
+    if(activeEl) activeEl.textContent=nm;
+    for(var k=0;k<stepsEls.length;k++){ var v=parseInt(stepsEls[k].getAttribute('data-step'),10);
+      stepsEls[k].classList.toggle('on', v===s); stepsEls[k].classList.toggle('done', v<s); }
+    for(var j=0;j<5;j++) spawnPulse();
+  }
+  function draw(now){
+    var t=now/1000;
+    ctx.clearRect(0,0,W,H);
+    /* background neurons */
+    ctx.save();
+    for(var i2=0;i2<bg.length;i2++){ var bgn=bg[i2];
+      var bx=bgn.x*W, by=bgn.y*H, ba=0.10+0.07*Math.sin(t*1.4+bgn.p);
+      ctx.beginPath(); ctx.arc(bx,by,1.6,0,6.2832); ctx.fillStyle='rgba(34,216,242,'+ba.toFixed(3)+')'; ctx.fill();
+    }
+    ctx.restore();
+    /* edges */
+    for(var ei=0;ei<EDGES.length;ei++){ var e2=EDGES[ei], na=byId[e2[0]], nb=byId[e2[1]], pa=pos(na), pb=pos(nb);
+      var hot=e2[2]===1 && (na.step===step||nb.step===step) && !(na.step===3&&nb.step===4&&step!==3&&step!==4);
+      var hotChain=e2[2]===1 && ((na.step===step&&nb.step===step+1)||(nb.step===step&&na.step===step-1)||(na.step===step&&nb.step===step));
+      ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y);
+      if(e2[2]===0){ ctx.strokeStyle='rgba(34,216,242,0.07)'; ctx.lineWidth=1; }
+      else if(hotChain||hot){ ctx.strokeStyle='rgba(95,240,255,0.55)'; ctx.lineWidth=1.8; ctx.shadowColor=CY; ctx.shadowBlur=8; }
+      else { ctx.strokeStyle='rgba(34,216,242,0.20)'; ctx.lineWidth=1.2; }
+      ctx.stroke(); ctx.shadowBlur=0;
+    }
+    /* pulses */
+    for(var pi=pulses.length-1;pi>=0;pi--){ var pu=pulses[pi];
+      if(!reduced){ pu.t+=pu.speed*0.016; }
+      if(pu.t>=1){ pulses.splice(pi,1); continue; }
+      var ppa=pos(pu.a), ppb=pos(pu.b);
+      var px=ppa.x+(ppb.x-ppa.x)*pu.t, py=ppa.y+(ppb.y-ppa.y)*pu.t;
+      ctx.beginPath(); ctx.arc(px,py,3,0,6.2832); ctx.fillStyle=pu.color; ctx.shadowColor=pu.color; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0;
+      ctx.beginPath(); ctx.arc(px,py,6.5,0,6.2832); ctx.fillStyle='rgba(255,255,255,0.10)'; ctx.fill();
+    }
+    /* nodes */
+    var fs=Math.max(9, Math.min(12, W/62));
+    for(var ni=0;ni<NODES.length;ni++){ var n=NODES[ni], p=pos(n), r=nodeR(n);
+      var active=(n.step===step) && (n.step!==3 || NODES[ni]===NODES[3+workerIdx]);
+      var breathe=reduced?0:Math.sin(t*2.1+ni*0.9)*1.6;
+      var rr=r+breathe+(active?3.5:0);
+      /* halo */
+      var grad=ctx.createRadialGradient(p.x,p.y,rr*0.4,p.x,p.y,rr*2.5);
+      grad.addColorStop(0, active?'rgba(95,240,255,0.30)':'rgba(34,216,242,0.12)'); grad.addColorStop(1,'rgba(34,216,242,0)');
+      ctx.beginPath(); ctx.arc(p.x,p.y,rr*2.5,0,6.2832); ctx.fillStyle=grad; ctx.fill();
+      /* body */
+      ctx.beginPath(); ctx.arc(p.x,p.y,rr,0,6.2832); ctx.fillStyle='#0b0f18'; ctx.fill();
+      ctx.lineWidth=active?2.6:1.7; ctx.strokeStyle=n.color; ctx.shadowColor=n.color; ctx.shadowBlur=active?16:7; ctx.stroke(); ctx.shadowBlur=0;
+      /* glyph */
+      ctx.fillStyle=active?WH:n.color; ctx.font='700 '+(n.id==='entity'||n.id==='w03'?'10px':'14px')+' "IBM Plex Mono",monospace';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.glyph,p.x,p.y+0.5);
+      /* labels: workers get side labels in wide mode, all labels offset away from the node in tall mode */
+      ctx.textBaseline='alphabetic';
+      if(mode==='wide' && n.step===3){
+        ctx.textAlign='left';
+        ctx.font='700 '+fs+'px "IBM Plex Mono",monospace'; ctx.fillStyle=active?WH:'#c7d0dd';
+        ctx.fillText(n.label, p.x+rr+9, p.y+1);
+        ctx.font='500 '+(fs-2.5)+'px "IBM Plex Mono",monospace'; ctx.fillStyle='#6b7689';
+        ctx.fillText(n.sub, p.x+rr+9, p.y+fs+3);
+      } else {
+        var above=(mode==='tall') && (p.y+rr+fs+5+(fs-1) > H-2);
+        var ly=above ? (p.y-rr-16) : (p.y+rr+fs+5);
+        var sy=above ? (p.y-rr-4) : (p.y+rr+fs+5+(fs-1));
+        ctx.textAlign='center';
+        ctx.font='700 '+fs+'px "IBM Plex Mono",monospace'; ctx.fillStyle=active?WH:'#c7d0dd';
+        ctx.fillText(n.label, Math.max(38,Math.min(W-38,p.x)), ly);
+        ctx.font='500 '+(fs-2.5)+'px "IBM Plex Mono",monospace'; ctx.fillStyle='#6b7689';
+        ctx.fillText(n.sub, Math.max(38,Math.min(W-38,p.x)), sy);
+      }
+    }
+  }
+  setStep(0, performance.now());
+  for(var s0=0;s0<8;s0++) spawnPulse();
+  if(reduced){ draw(900); }
+  else {
+    var visible=true, lastSpawn=0;
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; },{threshold:0.02}).observe(canvas); }
+    (function loop(now){
+      requestAnimationFrame(loop);
+      if(!visible) return;
+      if(now-stepStart>STEP_MS) setStep((step+1)%7, now);
+      if(now-lastSpawn>340){ lastSpawn=now; spawnPulse(); }
+      draw(now);
+    })(performance.now());
   }
 })();
 </script>
